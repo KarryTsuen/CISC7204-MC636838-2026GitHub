@@ -1,0 +1,1087 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=24pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec,graphicx,xcolor,booktabs,array,tabularx,fancyhdr,tikz,hyperref,fancyvrb}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{000000}
+\definecolor{teal}{HTML}{000000}
+\definecolor{paleBlue}{HTML}{000000}
+\definecolor{burn}{HTML}{000000}
+\definecolor{muted}{HTML}{000000}
+\definecolor{rulegray}{HTML}{000000}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksdepth=2,pdftitle={Guangzhou e-bike governance – Team 02 final report},pdfauthor={CISC7204 Class A, Team 02}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.8pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted} UNIVERSITY OF MACAU \quad / \quad CISC7204}
+\fancyhead[R]{\sffamily\footnotesize\color{muted} CLASS A \quad TEAM 02}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted} Guangzhou e-bike governance \quad / \quad Team final report}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height\headrulewidth\hfill}}
+\titleformat{\section}[block]{\sffamily\fontsize{22}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000\color{ink}}{\thesection}{.5em}{}
+\titleformat{\subsection}[block]{\sffamily\fontsize{22}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{0pt}{11pt}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\footnotesize\color{teal}\MakeUppercase{#1}}\par\nobreak\vspace{2mm}}
+\newcommand{\subhead}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\lead}[1]{{\large #1\par}\vspace{1mm}}
+\newcommand{\evidence}[1]{\par\vfill{\color{rulegray}\hrule}\vspace{2mm}{\sffamily\footnotesize\color{muted}#1\par}}
+\newcommand{\figcap}[1]{{\sffamily\small\color{muted}#1\par}}
+\newcommand{\qa}[2]{\par{\sffamily\bfseries\color{teal}#1}\hspace{.65em}#2\par}
+\newcommand{\need}[1]{{\sffamily\bfseries\color{burn}#1}}
+\renewcommand{\contentsname}{Table of contents}
+\newcommand{\repourl}{https://github.com/KarryTsuen/CISC7204-MC636838-2026GitHub/tree/main/cisc7204-Class_A-Team_02-FinalProjectArchive}
+\begin{document}\linespread{1.04}\selectfont\color{ink}\raggedbottom
+\thispagestyle{empty}
+\begingroup
+\setlength{\parskip}{0pt}
+{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{teal} UNIVERSITY OF MACAU \hfill AUTUMN 2026--27\par}
+\vspace{6mm}{\color{teal}\hrule height 1.6pt}\vspace{16mm}
+{\sffamily\bfseries\fontsize{13}{17}\selectfont\color{muted} CISC7204 \quad DATA SCIENCE AND DATA VISUALIZATION\par}
+\vspace{8mm}
+{\sffamily\bfseries\fontsize{49}{51}\selectfont E-bike governance\\in Guangzhou\par}
+\vspace{9mm}
+{\raggedright\fontsize{19}{25}\selectfont
+Identifying and Analyzing Governance\\
+Pain Points and Incidents of E-bikes\\
+Based on Online Community Platform Data:\\
+A Case Study of Guangzhou, China\par}
+\vspace{15mm}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont\color{teal} Team final report\par}
+\vspace{2.5mm}
+{\sffamily\fontsize{14}{18}\selectfont Class A \quad / \quad Team 02 \quad / \quad 1 December 2026\par}
+\vspace{3mm}
+{\sffamily\fontsize{9.5}{13}\selectfont Repository: \url{\repourl}\par}
+\vspace{11mm}
+{\sffamily\fontsize{13}{18}\selectfont\renewcommand{\arraystretch}{1.36}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{.20\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Team member} & \textbf{Student ID} & \textbf{Project role} \\
+\midrule
+Xu Zheng & MC632580 & Coordinator and project tracker \\
+Tang I Choi & MC631517 & Analyst and quality reviewer \\
+Tan Min Fai Micky & MC637132 & Analyst and quality reviewer \\
+Deng Bo Rui & MC635364 & Scribe \\
+Xie Zhi Quan & MC636838 & Liaison and reporter \\
+Kou Chi Wai & MC638832 & Developer \\
+\bottomrule
+\end{tabularx}\par}
+\endgroup
+\clearpage\kicker{Team final report}\tableofcontents
+\vspace{7mm}\subhead{Reading the evidence}
+The study follows three questions from the proposal to the final exhibits. Governance labels describe recurring difficulties and reported events. Speaker and stance labels describe the public discussion. District and place labels identify locations for follow-up.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule\textbf{Reader's task}&\textbf{Go directly to}\\\midrule
+Inspect the final dataset & \hyperref[finaldata]{pp.~\pageref{finaldata}--\pageref{processing}, workbook fields and processing steps}\\
+Read the six individual stories & \hyperref[story1]{pp.~\pageref{story1}--\pageref{story6}, contributions and figures}\\
+Inspect district-level counts & \hyperref[painmat]{pp.~\pageref{painmat}--\pageref{eventmat}, full cross-tabulations}\\
+Repeat the data checks & \hyperref[manual]{p.~\pageref{manual}, verification instructions}\\
+Locate the data and literature & \hyperref[sources]{pp.~\pageref{sources}--\pageref{refs}, source register and references}\\\bottomrule
+\end{tabularx}
+\evidence{Page count includes the cover, contents and appendices.}
+\clearpage
+\kicker{Team final report}\section{Project Background}\label{background}
+\lead{Where do e-bikes belong when a dedicated lane disappears, a metro entrance fills with parked vehicles, or an owner cannot tell which rule applies? These questions connect three subjects that appear together in Guangzhou’s online discussions: street design, interactions between road users, and enforcement.}
+The starting point was a pair project on Xiaohongshu (RedNote), a Chinese online community platform. Six students expanded the search and used DeepSeek to classify short texts. The final workbook contains 20,314 records. We use those records to check the presentation figures and compare them with 22,127 records in an earlier public workbook.
+
+\subhead{What the study found}
+\qa{Street space}{Among 8,856 classifiable governance labels, competition with motor traffic accounted for 16.8\% and inadequate non-motorized infrastructure for 15.9\%. Together they account for about one label in three. Sidewalk parking or riding added another 12.9\%.}
+\qa{Competing interpretations}{The Sankey diagram assigns 4,090 entries to neutral speech and 4,060 to negative comment only. Their difference is just 30. Stance had the weakest validation score of the six evaluated dimensions, so a precise ordering of public sentiment would overstate the evidence.}
+\qa{A local lead}{The Tianhe heatmap cell for insufficient cycling infrastructure contains 39 assignments. This identifies a district and a question for site visits. Estimating the chance of a conflict on a trip would also require observations of trips, incidents and exposure.}
+This report extends the proposal through to its outputs and includes a verification manual. It identifies which figures can be recalculated from records and which can be checked against the presentation exhibits.
+
+\evidence{Final presentation, slides 11–21. Public archive and source identifiers are recorded on pp.~\pageref{sources}--\pageref{refs}.}
+\clearpage
+\kicker{Project Background}\subsection{Why Guangzhou is a useful case}\label{city}
+\lead{By the end of 2024, Guangzhou’s transport report recorded 5.76 million cumulative e-bike registrations. A dispute over a few metres of curb space can therefore express a much wider question about how the city accommodates everyday travel. [1]}
+A metro entrance brings several purposes into the same small space. A rider needs somewhere to leave a vehicle, a passenger needs a clear path to the stairs, and delivery workers may need short stops near a building entrance. The phrase “parking problem” can refer to each of these experiences. A count gains meaning when it keeps the speaker, the situation described and the place mentioned available for inspection.
+
+\subhead{Two complementary kinds of observation}
+Zhou and colleagues examined 2,442 e-bike-related and 1,143 bicycle-related crashes in Guangzhou in 2018–2021. Those records begin with a recorded crash. The team’s material begins with a text retrieved by a platform query. A question about registration or a complaint about a blocked lane is a valid observation for this project even when no crash occurred. [2]
+
+Fieldwork by the Institute for Transportation and Development Policy illustrates the importance of this distinction around major transport hubs. Its Guangzhou account describes local parking pressure and how planners examined storage arrangements. Counts of parked vehicles at a defined site answer a different question from a count of online references to that site. [3]
+
+\subhead{Who can use the results}
+For transport engineers the corpus provides locations and design questions to investigate. For regulators it captures the vocabulary people use when a rule is hard to interpret. Mobility platforms can identify issues worth discussing with delivery workers. For researchers, the useful output is the pairing of each claim with its unit, source and known classification error.
+
+\evidence{[1] Guangzhou Municipal Planning and Natural Resources Bureau, 2024 transport report release. [2] Zhou et al. (2024). [3] Hu and Lu (2026). Full references on p.~\pageref{refs}.}
+\clearpage
+\kicker{Project Background}\subsection{What entered the study}\label{sourcescope}
+\lead{A search result, a comment under it, a field interview and a municipal statistic each describe Guangzhou at a different scale. The proposal combined these materials to give the case context. The results depend on which material actually enters a count.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.35\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+\textbf{Source} & \textbf{Documented scope} & \textbf{Role in this report} \\
+\midrule
+RedNote & Queries about Guangzhou e-bikes, registration, cycle lanes, restrictions and related topics. The team described collecting titles, body text and comments. & Principal source of everyday accounts. Replies can refer to a parent post or repeat an earlier speaker. \\
+Pilot field material & The proposal describes central-area observations, interviews and OCR-derived text. Its preliminary material comprised 1,092 records. & Context for the expanded corpus. The workbook lacks a reliable row-level source flag for a separate interview or platform estimate. \\
+Departmental material & The proposal lists Guangzhou transport reports for 2020–2025 and a municipal e-bike regulation. & Context for infrastructure, registration and governance. These documents do not establish the truth of a particular post. \\
+\bottomrule\end{tabular}}\par\medskip
+The pair proposal described 15 topics. The 29 October meeting recorded deeper retrieval across 15 queries, while the team proposal and later speaking script described 18 search terms and a depth of 20 pages. This is a change in the documented design. Only a query log with dates, page counts and stable record IDs could resolve exactly which terms returned the final texts.
+
+The public workbook has neither a collection-date field nor a source-type field. The proposal’s date range therefore describes the intended coverage. It cannot support a month-by-month trend or an interview-only validation without further records.
+
+\evidence{Pair proposal, data scope • 29 October meeting minutes, p. 2 • Team proposal, pp. 7–9 and 15 • Public workbook, Sheet1 header.}
+\clearpage
+\kicker{Project Background}\subsection{From 22,127 text rows to several denominators}\label{units}
+\lead{One text can describe several road problems or speak from two road users’ perspectives. The figures count those labels separately.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.17\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Count} & \textbf{What it measures} \\
+\midrule
+Earlier public workbook & 22,127 & The archive has 22,128 occupied rows including the header. Every data row has a serial number. \\
+Final cleaned corpus & 20,314 & Data rows in the team's final workbook, matching slide 11. Each has a distinct serial number. \\
+Speaker--stance pairs & 20,337 & Each of 23 rows pairs two speaker roles with one stance. The other 20,291 rows contribute one pair each. \\
+Matched validation items & 584 & Slide 12 describes human-to-model matching by post text. The matched items have no published row-level crosswalk in the project folder. \\
+Issue, event, suggestion assignments & 8,856 / 4,506 / 17,173 & Counts of usable labels in columns G, I and N of the final workbook. A row can contribute to each field. \\
+\bottomrule\end{tabular}}\par\medskip
+The final file has 1,813 fewer rows than the public archive (8.19\%). Matching the two files on post ID and verbatim text accounts for 20,288 row pairs when each occurrence is used once and blank IDs are kept. This leaves 1,839 occurrences in the archive and 26 in the final file without an exact counterpart. The files alone cannot attribute the net reduction to particular cleaning rules.
+
+Including the public workbook's header gives the proposal's figure of 22,128. The dataset and processing rules are described on pp.~\pageref{finaldata}--\pageref{processing}.
+
+\evidence{Public workbook, columns B--C • Final workbook, B and D for matching, E--F for the Sankey • Final presentation, slides 11--20.}
+\clearpage
+\kicker{Team final report}\section{Project Goals and Schedule}\label{goals}
+\lead{The proposal asked what situations appeared in the texts, whose positions were represented, and where the texts located them. Each question requires its own unit of analysis and success criterion.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.4\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Analysis} & \textbf{Result and qualification} \\
+\midrule
+RQ1 · What issues arise? & Separate persistent governance problems from events and outcomes. Summarize classifiable assignments and inspect model performance. & Twelve issue categories and eight event/outcome categories appear in the final charts. The event grouping includes buying and selling. \\
+RQ2 · Who takes which stance? & Connect a speaker category to its assigned stance. Inspect volume and how the flow divides across categories. & Residents and owners have the largest speaker totals. Appendix E gives a within-group comparison. Stance micro-F1 is 0.45. \\
+RQ3 · Where are issues mentioned? & Compare districts and inspect sites named in the text. Relate local questions to evidence about the built environment. & The presentation supplies 11 district rows, a binned map and named places. Exact incident coordinates and exposure-adjusted rates remain unavailable. \\
+\bottomrule\end{tabular}}\par\medskip
+The proposal also aimed to make the analysis reproducible. The verification manual identifies the two workbooks and shows how to calculate citywide chart totals from the final labels.
+
+A further objective was training across data collection, classification, visualization and writing. The team’s reflections describe different points in that workflow. They explain why improving the size of a dataset alone cannot resolve a disagreement about what one label means.
+
+\evidence{Team proposal, pp. 3–6 and 9–11 • Final presentation, slides 5, 12 and 14–25.}
+\clearpage
+\kicker{Project Goals and Schedule}\subsection{Milestones and documented progress}\label{schedule}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.35\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+\toprule
+\textbf{Window in 2026} & \textbf{Planned milestone} & \textbf{What the record establishes} \\
+\midrule
+28 Oct–5 Nov & Choose a pair proposal, confirm team roles and prepare the proposal, minutes and introductory video. & The 29 Oct minutes record attendance by all six and adoption of Pair 02. The dated proposal and minutes are available. \\
+5–10 Nov & Review progress, define presentation roles, prepare Work Plan 02 and an initial slide deck. & Work Plan 02 records the 7 Nov online meeting at 14:00 and identifies modelling and validation work still in progress. \\
+11–18 Nov & Refine labels, draw samples, compare human and model coding, start district aggregation. & The speaking script dated 18 Nov describes the 584-item matched evaluation. The final deck gives the six sets of scores. \\
+19–25 Nov & Review visualizations, prepare the narrative and list open tasks. & The final deck contains the chart families. The proposed 21 and 25 Nov checkpoints have no attendance record in the project materials. \\
+Early December & Assemble the report and defence materials, verify outputs and prepare upload. & This report is dated 1 Dec. The proposal schedules writing for 2–4 Dec and gives 5 Dec at 23:00 as its upload target. \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{How to read the dates}
+Work Plan 01 described a project endpoint on or before 2 December. The proposal gave a later upload target. Work Plan 02 covered only its three-week November window and set 10 November at 23:00 for the November work plan and presentation. These dates refer to different deliverables. The December date above is the team’s documented planning target.
+
+The dated presentation script provides a useful checkpoint for the analysis. Its slide numbers differ from the final deck, so this report cites the final deck by its actual slide order and uses the script for the spoken interpretation.
+
+\evidence{Work Plan 01, pp. 2–5 • Work Plan 02, pp. 1–5 • Team proposal, p. 13 • Presentation script dated 18 November 2026.}
+\clearpage
+\kicker{Team final report}\section{Project Tasks and Team Structure}\label{tasks}
+\lead{The team organized the study around five tasks. Each produced an object that the next person had to understand: a corpus, labelled records, a validation comparison, visual summaries and questions for local governance.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.34\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+\textbf{Task} & \textbf{Input and decision} & \textbf{Handoff} \\
+\midrule
+1. Collect and clean & Search multiple e-bike terms, collect text, remove repeated and irrelevant material. & Corpus totals and a description of exclusions. Stable identifiers would allow an exact rerun. \\
+2. Label semantics & Prompt DeepSeek to distinguish who speaks, what position is expressed, which issue arises and where it is mentioned. & One or more categories per applicable field. Keep unidentifiable cases visible. \\
+3. Check labels & Compare model predictions to manual reference labels on matched texts. & Precision, recall and micro-F1 by dimension. Inspect disagreement before interpreting a figure. \\
+4. Cross-tabulate and plot & Aggregate speaker–stance assignments, label shares and district co-mentions. & Sankey, distribution charts, map, word clouds and district heatmaps with identified denominators. \\
+5. Interpret locally & Use a recurrent theme or named location to formulate an observable question. & District- and site-specific hypotheses with external checks suitable for planners. \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{Team structure}
+Xu coordinated and tracked the five stages. Tang and Tan combined analysis and quality review. Kou held the developer role, Deng the scribe role, and Xie the reporter and liaison roles. Those titles describe accountability. Actual work crossed the boundaries, especially during annotation, visualization and communication. Section 6 identifies which records document those contributions.
+
+The most consequential handoff was between model evaluation and plotting. An analyst could draw the same bar for a well-detected administrative name and a weakly detected stance. The chart captions and discussion therefore carry the relevant validation limits forward.
+
+\evidence{Team proposal, pp. 9–12 • Work Plan 02, pp. 2–4 • Final presentation, slides 9–14.}
+\clearpage
+\kicker{Project Tasks and Team Structure}\subsection{Collection and cleaning decisions}\label{cleaning}
+\lead{The earlier public workbook allows a reviewer to test simple cleaning rules against the final counts. It also shows where apparently convenient shortcuts would remove information.}
+The pair study began with a smaller corpus. The team increased the search depth to retrieve more comments per topic. It excluded off-topic threads and pure-hashtag comments in the final account. The proposal also described noise such as isolated interjections, emoji-only replies and user mentions. An emoji-only reply may still express sentiment in its thread. Removing it changes the mix of material on which a stance model is assessed.
+
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.2\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+\textbf{Public workbook test} & \textbf{Result} & \textbf{Implication} \\
+\midrule
+Count data rows; count distinct serials & 22,127 each & The serial can distinguish every row within this particular file. \\
+Count distinct text strings & 22,103 & Identical strings recur. A text-only merge can pair an annotation with more than one row. \\
+Strip outer whitespace, then count distinct text & 22,038 & Whitespace normalization affects matches. Record the normalizer before constructing a comparison. \\
+Count rows with a missing post ID & 1,103 & Grouping solely on post ID may drop these rows or put unrelated rows in one group. \\
+Count distinct nonempty post IDs & 2,779 & One post ID may link several records. Treating all records as independent people would inflate the speaker count. \\
+\bottomrule\end{tabular}}\par\medskip
+Exact duplicates can arise when several searches return the same material. They can also be identical short replies by different people. The archived fields allow a reviewer to detect the ambiguity. They do not reveal which interpretation the final cleaning pass assigned to every repeated text.
+
+\evidence{Archive checks calculated from Sheet1, columns A–E • Team proposal, pp. 7–9 • Final presentation, slides 8 and 11.}
+\clearpage
+\kicker{Project Tasks and Team Structure}\subsection{The final dataset}\label{finaldata}
+\lead{The team’s final workbook contains 20,314 rows on one worksheet. A row normally holds a title, a post body or a comment. Several rows can therefore describe the same discussion or incident.}
+Columns A--D hold the serial number, post ID, discussion group and original text. The post and group IDs link 19,213 rows to 2,533 identified discussions. The other 1,101 rows have neither ID. The 20,313 nonblank text cells contain 20,289 distinct verbatim strings. The row with serial number 9288 has a blank text cell and is included in the workbook totals.
+
+\subhead{How many rows contribute to each chart?}
+{\small\sffamily\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Final field (column)} & \textbf{Rows with labels} & \textbf{Assignments} & \textbf{Categories}\\
+\midrule
+Speaker role (E) & 20,314 & 20,337 & 8\\
+Stance before pairing (F) & 20,314 & 20,314 & 7\\
+Established governance issue (G) & 6,060 & 8,856 & 12\\
+Established event or outcome (I) & 4,195 & 4,506 & 8\\
+Main governance suggestion (N) & 12,310 & 17,173 & 10\\
+\bottomrule\end{tabularx}}\par
+Each distinct usable label counts once per row. For example, 2,484 of the 4,506 event assignments concern impoundment or a penalty (55.1\%). One account can describe both a penalty and another outcome. Columns H and J hold additional issue and event labels, and O holds suggestion subcategories. The published distributions use G, I and N.
+
+\subhead{Places and incident descriptions}
+Column K gives a city or district for 5,481 rows, and L gives a specific place for 1,752. Column M carries incident descriptions extracted from whole discussions. It is populated on 8,484 rows, including repeated descriptions from the same thread. Counting these cells would count the same thread description more than once.
+\evidence{Final annotated workbook (folder 2 of the project archive), Sheet1, columns A--O. Workbook identification and counting instructions appear on pp.~\pageref{manual}--\pageref{manualfig}.}
+\clearpage
+\kicker{Project Tasks and Team Structure}\subsection{Data collection and processing}\label{processing}
+\lead{A short reply and its parent post serve different purposes in the analysis. The scripts preserve the post ID when exporting text, then use either an individual row or its discussion as context for a coding decision.}
+\subhead{Collection and screening}
+Stages 1--2 collect RedNote post details and comments and export the title, body and individual comments as separate text rows. Stage 3 keeps the first exact text match within each file, then drops texts already seen in an earlier file, processing files in order of modification time. Identical short replies under different posts can consequently collapse to one row.
+
+Stage 4 screens individual rows for patterns such as empty text, isolated mentions and emoji-only replies. It also checks e-bike-related keywords across consecutive rows sharing a post ID. A row or group flag can remove a row from the stage's cleaned output. Stage 6 marks hashtag-only rows and uses the parent text and up to ten comments to flag off-topic discussions for review. Its output retains the flagged rows.
+
+\subhead{Coding and later revisions}
+Stage 5 asks DeepSeek for speaker role, stance, governance issues, events and locations. It combines model and keyword labels for issues and events. If the first speaker or stance label cannot be parsed, the script supplies “pedestrian” or “neutral.” The final workbook gives no count of cases that retained either default after review.
+
+Stage 7 groups comments to extract incident descriptions. Stage 8 extracts proposed actions and groups similar suggestions under ten main categories. Stage 9 records additional issue and event labels separately and moves recognized issue labels back to the established field. Stage 10 lists later revisions to role and stance labels, including dual roles. Stage 11 samples discussions for human review and matches annotations to model rows by trimmed text.
+
+\evidence{Steps for Data Screening\ \ and Modelling, stages 1--11. These are rules in the supplied scripts. The project files do not record how many rows each rule affected in the final run.}
+\clearpage
+\kicker{Project Tasks and Team Structure}\subsection{How a text became several labels}\label{semantic}
+\lead{A complaint about a blocked cycle lane might identify a speaker, describe a governance problem, name a district and propose a remedy. Treating these as separate fields preserves the different claims a single text can make.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.33\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+\textbf{Dimension} & \textbf{What the coder decides} & \textbf{Boundary case} \\
+\midrule
+Speaker type & Which role the text supports: owner, pedestrian, authority or another represented group. & A report about riders may have been posted by someone outside that group. \\
+Stance & The position expressed toward e-bikes or their governance. & A negative experience may coexist with support for ownership or regulation. \\
+Pain point / event & A recurring difficulty and a reported occurrence or outcome each receive their applicable labels. & A blocked lane and an alleged crash can occur in one account. Each field can hold multiple labels. \\
+City/district / place & Administrative names and specific sites are recorded separately. & “Metro entrance” is a place expression without enough detail for a unique coordinate. \\
+Suggestion & A recommendation expressed in the text. & A complaint alone does not identify a remedy. The final deck reports this dimension separately. \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{Worked coding decision}
+Consider this invented example for illustration: “I ride to the station. At the entrance I have to push my bike around parked cars. Please keep the cycle lane clear.” It supplies first-person evidence of riding, a lane obstruction, a generic station entrance and an explicit request. It gives no district, reports no collision and does not establish a position on an e-bike ban.
+
+Both workbooks separate multiple labels with a vertical bar. For chart counts, split the field, trim each term, discard blank and missing-value markers, and count each category at most once per row (p.~\pageref{manualfig}).
+
+\evidence{Final presentation, slide 11 • Public workbook, fields F–K • Illustrative text written for this report.}
+\clearpage
+\kicker{Project Tasks and Team Structure}\subsection{How well did the labels agree with people?}\label{validation}
+\lead{The final comparison matched 584 reference items to model outputs by text. Agreement varied by task. Administrative geography achieved the highest reported micro-F1 (0.94), while stance achieved the lowest (0.45).}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.37\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.17\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.17\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Precision} & \textbf{Recall} & \textbf{Micro-F1} \\
+\midrule
+Speaker type & 0.76 & 0.76 & 0.76 \\
+Stance & 0.45 & 0.45 & 0.45 \\
+Governance pain points & 0.51 & 0.79 & 0.62 \\
+Incidents & 0.41 & 0.86 & 0.55 \\
+City or district mentioned & 0.94 & 0.94 & 0.94 \\
+Specific place present & 0.86 & 0.66 & 0.75 \\
+\bottomrule\end{tabular}}\par\medskip
+Precision asks what share of assigned labels matched the reference. Recall asks what share of reference labels the model recovered. Micro-averaging pools decisions before scoring. For a single-label task with one reference and one prediction in each case, micro-precision, micro-recall and accuracy coincide. A multi-label task can have high recall and low precision, as the incidents row shows.
+
+\subhead{What the reference comparison establishes}
+The deck calls the items “double-coded” on its metric slide. Its challenges slide says the three human annotators worked on disjoint samples. Read together, the documents support a human-to-model comparison. They do not identify two independent human judgements on the same items, so a human–human kappa cannot be recovered from these scores.
+
+Specific-place scoring tests whether a place was named at all. It gives no direct estimate of exact name matching, district assignment or geocoding accuracy. The suggestion field lacks a score in the final metric table.
+
+\evidence{Final presentation, slides 9 and 12 • Speaking script, validation discussion • Per-dimension interpretation and worked scoring example on p.~\pageref{scoring}.}
+\clearpage
+\kicker{Team final report}\section{Project Deliverables and Incomplete Work}\label{deliverables}
+\lead{The final workbook supports a row-by-row check of the citywide category charts and speaker--stance counts. The project scripts document the processing rules. Repeating the human evaluation and district mapping requires additional inputs.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.33\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+\textbf{Deliverable} & \textbf{Available evidence} & \textbf{Status at report date} \\
+\midrule
+Proposal and project records & Pair and team proposals, first meeting minutes, two work plans and the final presentation script. & Available for inspection. Meeting and submission dates are distinguished in the schedule. \\
+Text corpus and label output & The public archive has 22,127 rows and 11 fields. The final workbook has 20,314 rows and 15 fields. & Both counts checked. Final field coverage and counting units appear on p.~\pageref{finaldata}. \\
+Analysis and evaluation code & Numbered Python scripts cover collection, screening, labelling and evaluation. & Final label totals reproduced. Stage-by-stage filtering logs and human annotation inputs are missing (p.~\pageref{reserved}). \\
+Visual analysis and discussion & Speaker–stance Sankey, category charts with word clouds, district map, district heatmaps and recommendations. & Present in the final deck. Transcriptions and figure-specific readings appear in sections 7 and 10. \\
+Video and defence & A dated speaking script and final slides. Slide 22 contains the text “Video link.” & The inspected slide contains no external video hyperlink. Playback and submission status are unverified. \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{What can be used now}
+The final workbook reproduces all eight speaker totals and seven stance totals after the 23 dual-role rows are expanded. The district heatmaps still require the rules that linked individual mentions to districts. The matched annotation files are needed to recalculate the six evaluation scores.
+
+\evidence{Team proposal, pp. 9–11 • Final presentation, slides 12–22 • Report verification, pp.~\pageref{manual}--\pageref{reserved}.}
+\clearpage
+\kicker{Project Deliverables and Incomplete Work}\subsection{Which success criteria were met?}\label{criteria}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.32\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+\textbf{Proposal criterion} & \textbf{Later evidence} & \textbf{Assessment} \\
+\midrule
+At least 20,000 records after cleaning & The final workbook contains 20,314 data rows with distinct serial numbers. & Met. The final count exceeds the target by 314 records. \\
+About 5\% sampled, at least 1,000 items per annotator & 584 items matched for the final evaluation, about 2.87\% of 20,314. Three disjoint human samples are described. & The matched set is smaller than the proposed coverage. The size of the original draw and any unmatched exclusions need a manifest. \\
+Human agreement \(\geq\)90\%, kappa \(\geq\)0.75 & No overlap sample or paired human labels are supplied for the reported scoring set. & Human agreement remains unmeasured. \\
+F1 \(\geq\)0.90 on stance/events; \(\geq\)0.95–0.97 on selected clearer dimensions & Observed micro-F1 spans 0.45–0.94. Work Plan 02 instead listed 0.60–0.80 as an expected macro-F1 range, without a pass threshold. & The final scores fall below the original targets. The later macro-F1 expectation cannot be tested with micro-F1 alone. \\
+At least ten categories, plus interpretable spatial patterns & Twelve pain-point and eight event/outcome categories, with eleven district rows in both heatmaps. & The combined taxonomy exceeds ten. Evidence is partial for ring summaries and specific-site corroboration. \\
+\bottomrule\end{tabular}}\par\medskip
+The proposal also aspired to 40–50 APA references and triangulation with departmental and interview evidence. The bibliography here contains the sources actually used. The materials describe preliminary interviews, but provide no separate interview-to-claim audit. The bibliography and corroboration therefore fall short of those proposal ambitions.
+
+The limits matter for interpretation. An unmet validation target does not erase the observed counts. It changes the strength of the inference that can be drawn from each count.
+
+\evidence{Team proposal, p. 11 • Work Plan 02, pp. 4–5 • Final presentation, slides 9, 12, 15, 16, 18 and 19.}
+\clearpage
+\kicker{Team final report}\section{Project Discussion and Limitations}\label{discussion}
+\lead{The findings support a practical distinction between what people experience, what happens in an account, and what remedy the writer asks for. Road-space competition leads the first distribution. Penalties lead the second. Stronger enforcement leads the third.}
+\subhead{The same street can produce different kinds of labels}
+Competition with motor traffic (16.8\%) and inadequate cycling infrastructure (15.9\%) are the two most frequent issue assignments. In the event chart, impoundment or an official penalty accounts for 55.1\%. Stronger enforcement and oversight accounts for 53.7\% of suggestion assignments. These are three distributions with different denominators. Their alignment does not establish that the people who described road-space conflicts were the people requesting enforcement.
+
+One reason to retain the distinction is the ambiguity of “enforcement.” A pedestrian could want an unobstructed crossing. An owner could want authorities to keep parked cars out of a cycle lane. Each could produce a call for enforcement while seeking a different practical change. Reading a sample of labelled texts in context would help identify the object of the request.
+
+\subhead{The unit changes the next question}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\toprule
+\textbf{Observation} & \textbf{Evidence needed to go further} \\
+\midrule
+An issue is frequently discussed. & Examine examples and compare coverage across platforms, query terms and groups affected. \\
+A location is frequently named. & Determine whether the text describes an event there, gives directions, quotes a news report or names a possible destination. \\
+A remedy is frequently proposed. & Identify the desired action, its intended beneficiaries and who might be inconvenienced. Seek independent evidence about likely effects. \\
+\bottomrule\end{tabular}}\par\medskip
+On the available evidence, the case for inspecting road continuity and contested curb space is stronger than a case for any one enforcement intervention. The data identify what to ask during fieldwork.
+
+\evidence{Final presentation, slides 15–20. The conditional interpretations are the team report’s synthesis.}
+\clearpage
+\kicker{Project Discussion and Limitations}\subsection{Where inference can fail}\label{limits}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.37\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+\textbf{Source of uncertainty} & \textbf{How it enters this study} & \textbf{Effect on a conclusion} \\
+\midrule
+Search and participation & Queries concentrate on e-bike governance. People who post, comment or can be retrieved by search are a selected group. & Issue shares measure discussion within this corpus. Raising a concern online has no known sampling probability. \\
+Context and language & Short replies, Cantonese expressions, irony and quotations can change a statement’s meaning. The public workbook does not preserve a verified context window for every row. & Speaker and stance labels can attach to a quoted person or miss irony. The 0.45 stance score limits claims about sentiment. \\
+Annotation and matching & Disjoint human samples prevent direct inter-annotator agreement testing. Text matching may create multiple candidates. & Human disagreement, linkage error and model error can all enter the observed score. \\
+Location coverage & In the archive 15,699 records have neither an administrative name nor a specific place. One text can also mention several places. & The mapped subset has a different composition. A pale district can reflect low visibility or low naming frequency. \\
+Changing versions & The archived workbook has six speaker categories and six event labels after tokenization. The final figures show eight of each. & Group totals cannot safely be transferred between files without a versioned crosswalk. \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{Why a larger corpus does not repair all five problems}
+Adding more posts about registration could stabilize the estimated share within the retrieved texts while increasing the share of registration topics in that corpus. Improving a classifier would address only one part of that problem. As Tufekci’s work on social media sampling explains, platform and query selection shape who can appear in the dataset. [8] Testing selection requires comparison material collected through a different mechanism, such as a defined set of street observations or a resident survey.
+
+For that reason we report descriptive counts, preserve the original units and keep questions about location, risk and representativeness separate.
+
+\evidence{Final presentation, slides 7–12 and 14–20 • Public archive, token and location checks in the manual.}
+\clearpage
+\kicker{Project Discussion and Limitations}\subsection{From district mentions to field questions}\label{governance}
+\lead{The proposal envisioned three urban rings and finer interventions at streets, hubs and markets. A field plan can respect that ambition without assigning an unverified ring or coordinate to an online comment.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.35\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+\textbf{Setting} & \textbf{Question suggested by the exhibits} & \textbf{A practical test} \\
+\midrule
+Core streets & Where pedestrian entrances, retail frontages and cycle access meet, does parked equipment displace walking space? & At selected metro entrances, record clear walking width, parked vehicles and obstruction duration at fixed intervals, including quieter hours. \\
+Near-central corridors & Where the rideable lane narrows or ends, do riders enter mixed traffic? Tianhe has 39 infrastructure-gap assignments. & Walk or ride candidate corridors with a documented route. Locate transitions and count movements at comparable times. \\
+Peripheral districts & Do fewer mentions reflect limited platform coverage, different terminology, or a different street environment? & Sample outer-district sites before ranking them. Compare district trip counts, mapped coverage and field observations. \\
+Cross-river or market nodes & Names such as Hedong Bridge and Zhongda Fabric Market recur in the project’s location graphic. & Resolve aliases, identify the actual access point and check what behaviour the original text described before a site visit. \\
+\bottomrule\end{tabular}}\par\medskip
+A municipal boundary and a development ring answer different spatial questions. Ring aggregation would require a published boundary or an agreed district-to-zone crosswalk, with a rule for districts that straddle zones. The team figures name districts but give no verified ring-level totals. The table therefore uses the proposal’s zones to organize follow-up questions.
+
+Li and Ouyang’s Guangzhou study documents a lane reallocation pilot on Zhongshan Avenue. That example gives a concrete intervention against which to frame a local comparison. [6] A feasible first study would pair one site with many discussions and a comparable site with fewer. The observers would use the same time windows and codebook, then test whether the online theme appears at each site. The comparison may reveal where the platform misses an issue entirely.
+
+\evidence{Team proposal, pp. 4, 6, 10–11 • Final presentation, slides 17–19. Field procedures here are proposed follow-up work.}
+\clearpage
+\kicker{Team final report}\section{Project Division of Work}\label{division}
+\lead{The project combined eight formal roles across six people. The 7 November stock-taking and final presentation provide evidence of what each member did. Some responsibilities, especially annotation and visual design, were shared.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.28\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
+\toprule
+\textbf{Member} & \textbf{Formal role} & \textbf{Documented contribution} \\
+\midrule
+Xu Zheng & Coordinator and tracker & Chaired the first meeting, maintained the task schedule and tracked blockers. The final deck credits two full-team meetings. \\
+Tang I Choi & Analyst and reviewer & Sampled and manually annotated records. Work Plan 02 assigned taxonomy refinement and stakeholder comparisons. \\
+Tan Min Fai Micky & Analyst and reviewer & Applied semantic rules to sampled data and checked stance labels. Work Plan 02 assigned confusion matrices and per-layer performance reporting. \\
+Kou Chi Wai & Developer & Extracted randomized samples and maintained Python preprocessing in the November work plan. The presentation script also identifies Kou among the three annotators. \\
+Deng Bo Rui & Scribe & Helped draft written work and generated preliminary distributions. The final deck credits Deng with producing the chart series. \\
+Xie Zhi Quan & Liaison and reporter & Integrated the presentation narrative and slides. The final deck credits Xie with running the experimental workflow and reporting stage results to the team. \\
+\bottomrule\end{tabular}}\par\medskip
+Xu took the minutes at the first meeting. Deng held the formal scribe role and supported proposal writing. Xie also executed technical work alongside Kou’s development responsibilities.
+
+Student IDs identify each member across records. The work plans use “Tan Min Fai Micky.” The proposal and final-deck cover use “Ming.”
+
+\evidence{29 October minutes, pp. 1–3 • Work Plan 02, pp. 2–4 • Final presentation, slides 1 and 10 • Presentation script.}
+\clearpage
+\kicker{Project Division of Work}\subsection{How shared work changed the final evidence}\label{handoff}
+\lead{A shared task is easiest to credit through its inputs and outputs. The annotation work illustrates the distinction between distributing effort, agreeing on a rule and measuring agreement on the same case.}
+\subhead{Sampling and review}
+Kou prepared randomized samples. Tang and Tan applied semantic rules to their assigned material, and the presentation script also credits Kou with annotation. The final deck groups these three members under a shared description of a 200-record random sample. It reports 584 matched records in evaluation. The available account does not specify the initial pool of unique items, discarded items or duplicate matches. Multiplying 200 by three would silently assume all those details.
+
+\subhead{Technical work and communication}
+The developer maintained preprocessing and sampling. Xie is credited with executing the experimental workflow, informing the team of stage results and preparing the slides. Deng produced visualizations that Xie could narrate in the defence, while the analysts reviewed whether the underlying labels could bear the claim. The result most in need of that cooperation was the Sankey: the chart’s totals are legible, but interpreting the thin bands requires the evaluators’ caution about stance coding.
+
+\subhead{Decisions and evidence of completion}
+The first meeting records a joint decision to expand the Guangzhou pair project. Xu chaired and took the minutes, and Deng and Xie were assigned proposal drafting and support. This record establishes who accepted an action and when. Later figures establish what output exists. Combining the two kinds of evidence reduces the temptation to turn an assignment into a claim of completed work.
+
+Section 7 pairs each person’s documented role with a figure that helps explain its significance. Several charts are redrawn for print. The named person’s contribution is credited in the accompanying text, without assigning exclusive authorship to a shared chart.
+
+\evidence{29 October minutes, pp. 1–3 • Work Plan 02, pp. 2–4 • Final presentation, slides 9–12 • 18 November speaking script.}
+\clearpage
+\kicker{Team final report}\section{Project Individual Contributions – Storytelling with Data}\label{story1}
+\subhead{Xu Zheng · Keeping the corpus count traceable}
+Xu’s coordination work followed the count from collected texts to chart entries. The workbook records each speaker role alongside the stance assigned to that text.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (-6.3,.58) {Record and assignment totals};
+\node[anchor=east] at (-.13,0.0) {Public workbook records};
+\fill[teal] (0,-0.125) rectangle (5.75302,0.125);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.80302,0.0) {22,127};
+\node[anchor=east] at (-.13,-0.51) {Final cleaned records};
+\fill[paleBlue] (0,-0.635) rectangle (5.2816399999999994,-0.385);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.331639999999999,-0.51) {20,314};
+\node[anchor=east] at (-.13,-1.02) {Sankey assignments};
+\fill[paleBlue] (0,-1.145) rectangle (5.2876199999999995,-0.895);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.337619999999999,-1.02) {20,337};
+\draw[rulegray] (0,-1.4100000000000001) -- (6.5,-1.4100000000000001);
+\draw[rulegray] (0.0,-1.4100000000000001) -- (0.0,-1.5000000000000002);\node[anchor=north,font=\sffamily\scriptsize] at (0.0,-1.5100000000000002) {0};
+\draw[rulegray] (3.25,-1.4100000000000001) -- (3.25,-1.5000000000000002);\node[anchor=north,font=\sffamily\scriptsize] at (3.25,-1.5100000000000002) {12,500};
+\draw[rulegray] (6.5,-1.4100000000000001) -- (6.5,-1.5000000000000002);\node[anchor=north,font=\sffamily\scriptsize] at (6.5,-1.5100000000000002) {25,000};
+\node[anchor=north,font=\sffamily\footnotesize,text=muted] at (3.25,-1.84) {Number printed or counted};\end{tikzpicture}\end{center}
+\figcap{Figure 1. Counts from the archived and local workbooks and final slides 11 and 14. The bottom bar counts role and stance assignments on either side of the Sankey.}
+\qa{01 · Effective design}{Three horizontal bars put the versions in process order. Their labels tell the reader where the unit changes.}
+\qa{02 · Truthful}{The shared axis begins at zero. Exact values remain visible even where the final two bar lengths are nearly indistinguishable. The source files permit a check of both endpoints.}
+\qa{03 · Functional}{The archived workbook contains 22,127 rows, and the local final workbook contains the 20,314 cleaned records reported on slide 11. Their difference is 1,813 records.}
+\qa{04 · Beautiful}{A restrained palette and left-aligned labels make the figure readable on paper. A darker first bar marks the public reference count.}
+\qa{05 · Insightful}{Twenty-three records each carry two roles, e-bike owner and motorist or passenger. Pairing each role with the record’s stance gives those 23 records two entries on each side of the chart.}
+\evidence{Local final workbook, checked against final presentation slides 11 and 14 • Public workbook • Work Plan 02, pp. 2–4. Design review throughout this section adapts Cairo [4, 5].}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{Tang I Choi · Who speaks, and in what terms?}\label{story2}
+Tang’s manual annotation and assigned stakeholder-comparison work bear directly on the two ends of this chart. Reading a band requires a credible speaker label and a credible stance label for the same entry.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/speaker-stance.pdf}\end{center}
+\figcap{Figure 2. Original team Sankey, final slide 14. Each side sums to 20,337 assignments. Twenty-three records carry two speaker roles, while each has one stance label.}
+\qa{01 · Effective design}{Two aligned sets of nodes make the association visible. Follow a band from its speaker category on the left to its stance on the right.}
+\qa{02 · Truthful}{Both margins match the local final workbook when speaker-role values are split at the label separator. Residents (12,451) and e-bike owners (4,582) are the largest speaker nodes. The extra role assignments come from 23 dual-role records.}
+\qa{03 · Functional}{The endpoints answer which categories are numerous. The near tie between neutral (4,090) and negative comment only (4,060) is easy to verify in the labels.}
+\qa{04 · Beautiful}{Muted link colours keep overlapping bands in the background while dark type emphasizes the endpoints. Fine links are harder to follow in print; the appendix reproduces both margins in full size.}
+\qa{05 · Insightful}{The large resident group feeds several stances. A wide band can simply reflect the size of that group. A claim that residents are especially polarized would need within-group shares and better stance validation.}
+\evidence{Final presentation, slides 10, 12 and 14 • Final workbook, columns E–F. Full Sankey marginals on p.~\pageref{margins}.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{Tan Min Fai Micky · Which errors matter?}\label{story3}
+Tan’s work on manual reference coding and layer-wise evaluation helps decide which model outputs a reader can use for discovery and which require close checking.
+
+\begin{center}\begin{tikzpicture}[x=8cm,y=.65cm,font=\sffamily\small]
+\fill[teal] (.06,.64) circle[radius=2.5pt];\node[anchor=west] at (.08,.64){Precision};\draw[burn,line width=.9pt,fill=white] (.41,.64) circle[radius=2.8pt];\node[anchor=west] at (.43,.64){Recall};
+\node[anchor=east] at (-.035,-0.5) {Speaker type};
+\draw[rulegray,line width=1.2pt] (0.76,-0.5) -- (0.76,-0.5);\draw[burn,line width=.9pt,fill=white] (0.76,-0.5) circle[radius=3.4pt];\fill[teal] (0.76,-0.5) circle[radius=2pt];
+\node[anchor=east] at (-.035,-1.5) {Stance};
+\draw[rulegray,line width=1.2pt] (0.45,-1.5) -- (0.45,-1.5);\draw[burn,line width=.9pt,fill=white] (0.45,-1.5) circle[radius=3.4pt];\fill[teal] (0.45,-1.5) circle[radius=2pt];
+\node[anchor=east] at (-.035,-2.5) {Governance pain points};
+\draw[rulegray,line width=1.2pt] (0.51,-2.5) -- (0.79,-2.5);\draw[burn,line width=.9pt,fill=white] (0.79,-2.5) circle[radius=3.4pt];\fill[teal] (0.51,-2.5) circle[radius=2pt];
+\node[anchor=east] at (-.035,-3.5) {Incidents};
+\draw[rulegray,line width=1.2pt] (0.41,-3.5) -- (0.86,-3.5);\draw[burn,line width=.9pt,fill=white] (0.86,-3.5) circle[radius=3.4pt];\fill[teal] (0.41,-3.5) circle[radius=2pt];
+\node[anchor=east] at (-.035,-4.5) {City or district};
+\draw[rulegray,line width=1.2pt] (0.94,-4.5) -- (0.94,-4.5);\draw[burn,line width=.9pt,fill=white] (0.94,-4.5) circle[radius=3.4pt];\fill[teal] (0.94,-4.5) circle[radius=2pt];
+\node[anchor=east] at (-.035,-5.5) {Specific place present};
+\draw[rulegray,line width=1.2pt] (0.86,-5.5) -- (0.66,-5.5);\draw[burn,line width=.9pt,fill=white] (0.66,-5.5) circle[radius=3.4pt];\fill[teal] (0.86,-5.5) circle[radius=2pt];
+\draw[rulegray] (0,-6.15)--(1,-6.15);\foreach \x in {0,.25,.5,.75,1}{\draw[rulegray] (\x,-6.15)--(\x,-6.29);\node[below,font=\sffamily\scriptsize] at (\x,-6.28){\x};}\end{tikzpicture}\end{center}
+\figcap{Figure 3. Precision and recall against the 584 matched reference items, final slide 12. The marks overlap when the values are equal. Exact values and F1 are on p.~\pageref{validation}.}
+\qa{01 · Effective design}{Each row uses the same zero-to-one scale. A line connects the two scores for that dimension, so its length shows the gap directly.}
+\qa{02 · Truthful}{The plot includes all six reported dimensions. “Specific place present” states what was scored. The diagram supplies no estimate of address or coordinate accuracy.}
+\qa{03 · Functional}{On incidents, read across from precision 0.41 to recall 0.86. The model recovered many reference assignments and also proposed many assignments the reference did not support.}
+\qa{04 · Beautiful}{Filled and open marks distinguish the scores even in grayscale. The light connector lets the eye compare distances without a dense grid.}
+\qa{05 · Insightful}{A high-recall model can screen candidate passages for a reviewer. Counting its incident tags as verified occurrences would give false positives a very different practical consequence.}
+\evidence{Work Plan 02, pp. 2–4 • Final presentation, slides 10 and 12. Figure 3 uses the reported evaluation against human annotations.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{Kou Chi Wai · When can a text be mapped?}\label{story4}
+Kou’s preparation of samples and maintenance of preprocessing scripts made the relationship between raw fields and analyzable records a practical concern. This new calculation uses the public workbook to examine that relationship for geography.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (-6.3,.58) {Public workbook · 22,127 records};
+\node[anchor=east] at (-.13,0.0) {Neither field populated};
+\fill[teal] (0,-0.125) rectangle (5.320216666666666,0.125);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.370216666666666,0.0) {15,699};
+\node[anchor=east] at (-.13,-0.51) {City/district field only};
+\fill[paleBlue] (0,-0.635) rectangle (1.5189,-0.385);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.5689,-0.51) {4,482};
+\node[anchor=east] at (-.13,-1.02) {Both fields populated};
+\fill[paleBlue] (0,-1.145) rectangle (0.5246,-0.895);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.5746,-1.02) {1,548};
+\node[anchor=east] at (-.13,-1.53) {Specific-place field only};
+\fill[paleBlue] (0,-1.655) rectangle (0.1348777777777778,-1.405);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.1848777777777778,-1.53) {398};
+\draw[rulegray] (0,-1.92) -- (6.1,-1.92);
+\draw[rulegray] (0.0,-1.92) -- (0.0,-2.01);\node[anchor=north,font=\sffamily\scriptsize] at (0.0,-2.02) {0};
+\draw[rulegray] (2.033333333333333,-1.92) -- (2.033333333333333,-2.01);\node[anchor=north,font=\sffamily\scriptsize] at (2.033333333333333,-2.02) {6,000};
+\draw[rulegray] (4.066666666666666,-1.92) -- (4.066666666666666,-2.01);\node[anchor=north,font=\sffamily\scriptsize] at (4.066666666666666,-2.02) {12,000};
+\draw[rulegray] (6.1,-1.92) -- (6.1,-2.01);\node[anchor=north,font=\sffamily\scriptsize] at (6.1,-2.02) {18,000};
+\node[anchor=north,font=\sffamily\footnotesize,text=muted] at (3.05,-2.35) {Records};\end{tikzpicture}\end{center}
+\figcap{Figure 4. Geography-field coverage, independently calculated from 22,127 public rows. A populated field contains at least one usable token after excluding the absent-value markers.}
+\qa{01 · Effective design}{The four mutually exclusive rows cross administrative-name presence with specific-place presence. Every record belongs to one bar.}
+\qa{02 · Truthful}{Counts sum to 22,127 and start from a common zero. The chart measures the presence of a field value. Identifying the correct site would require a further check.}
+\qa{03 · Functional}{The 1,548 records containing both fields are an immediately available set for place–district cross-checking. A further 398 have only a specific-place value.}
+\qa{04 · Beautiful}{Direct labels avoid a separate legend. Differences in bar length carry the comparison even on a monochrome printout.}
+\qa{05 · Insightful}{The largest group is the 15,699 records with neither field populated. Sparse naming can shape the geography of apparent attention long before choices about map colour or district boundaries enter the analysis.}
+\evidence{Work Plan 02, p. 3 • Public workbook, Sheet1 columns J–K. Figure 4 describes the public snapshot.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{Deng Bo Rui · Which street problem, where?}\label{story5}
+Deng’s chart production translated a district-by-category table into a visual comparison. The excerpt below keeps four districts and four columns from the full team heatmap to make individual cells legible at A4 size.
+
+\begin{center}\begin{tikzpicture}[x=2.46cm,y=.72cm,font=\sffamily\small]
+\node[font=\sffamily\footnotesize] at (0,.67) {Motor lane};
+\node[font=\sffamily\footnotesize] at (1,.67) {Lane / facility gap};
+\node[font=\sffamily\footnotesize] at (2,.67) {Sidewalk};
+\node[font=\sffamily\footnotesize] at (3,.67) {Restricted zone};
+\node[anchor=east] at (-.58,0) {Tianhe};
+\fill[teal!80!white] (-0.49,-0.47) rectangle (0.49,0.47);\node[text=white] at (0,0) {33};
+\fill[teal!93!white] (0.51,-0.47) rectangle (1.49,0.47);\node[text=white] at (1,0) {39};
+\fill[teal!60!white] (1.51,-0.47) rectangle (2.49,0.47);\node[text=ink] at (2,0) {24};
+\fill[teal!32!white] (2.51,-0.47) rectangle (3.49,0.47);\node[text=ink] at (3,0) {11};
+\node[anchor=east] at (-.58,-1) {Liwan};
+\fill[teal!62!white] (-0.49,-1.47) rectangle (0.49,-0.53);\node[text=ink] at (0,-1) {25};
+\fill[teal!43!white] (0.51,-1.47) rectangle (1.49,-0.53);\node[text=ink] at (1,-1) {16};
+\fill[teal!32!white] (1.51,-1.47) rectangle (2.49,-0.53);\node[text=ink] at (2,-1) {11};
+\fill[teal!36!white] (2.51,-1.47) rectangle (3.49,-0.53);\node[text=ink] at (3,-1) {13};
+\node[anchor=east] at (-.58,-2) {Haizhu};
+\fill[teal!45!white] (-0.49,-2.4699999999999998) rectangle (0.49,-1.53);\node[text=ink] at (0,-2) {17};
+\fill[teal!30!white] (0.51,-2.4699999999999998) rectangle (1.49,-1.53);\node[text=ink] at (1,-2) {10};
+\fill[teal!47!white] (1.51,-2.4699999999999998) rectangle (2.49,-1.53);\node[text=ink] at (2,-2) {18};
+\fill[teal!32!white] (2.51,-2.4699999999999998) rectangle (3.49,-1.53);\node[text=ink] at (3,-2) {11};
+\node[anchor=east] at (-.58,-3) {Conghua};
+\fill[teal!10!white] (-0.49,-3.4699999999999998) rectangle (0.49,-2.5300000000000002);\node[text=ink] at (0,-3) {1};
+\fill[teal!10!white] (0.51,-3.4699999999999998) rectangle (1.49,-2.5300000000000002);\node[text=ink] at (1,-3) {1};
+\fill[teal!0!white] (1.51,-3.4699999999999998) rectangle (2.49,-2.5300000000000002);\node[text=ink] at (2,-3) {\textperiodcentered};
+\fill[teal!10!white] (2.51,-3.4699999999999998) rectangle (3.49,-2.5300000000000002);\node[text=ink] at (3,-3) {1};\end{tikzpicture}\end{center}
+\figcap{Figure 5. Selected pain-point assignments from final slide 18. A darker cell is a larger printed count (maximum shown, 39). A dot preserves the mark printed in the source. Page~\pageref{painmat} contains all 132 cells.}
+\qa{01 · Effective design}{Districts form rows and issues form columns. Alignment permits a reader to compare the same issue across places or several issues within one place.}
+\qa{02 · Truthful}{Every numeric cell carries its count, and the caption identifies the selection. The four districts do not exhaust the 11-district table.}
+\qa{03 · Functional}{For Tianhe, read 39 infrastructure-gap assignments beside 33 motor-lane assignments. In Haizhu, sidewalk assignments (18) slightly exceed the motor-lane count (17).}
+\qa{04 · Beautiful}{One ordered colour scale serves one quantitative purpose. White gutters separate adjacent counts and give the numbers room to breathe.}
+\qa{05 · Insightful}{Tianhe and Haizhu do not show the same leading issue in these columns. Corridor continuity and sidewalk access would make different starting questions for two site visits.}
+\evidence{Work Plan 02, p. 3 • Final presentation, slides 10 and 18. District codes and transcription conventions on p.~\pageref{painmat}.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{Xie Zhi Quan · What did people propose?}\label{story6}
+Xie’s workflow reporting and presentation narrative connected model outputs to an audience’s practical question. The ranked bars reproduce the final recommendation chart’s shares in a form suited to closer comparisons.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (-6.3,.58) {17,173 classifiable assignments};
+\node[anchor=east] at (-.13,0.0) {Strengthen enforcement and oversight};
+\fill[teal] (0,-0.125) rectangle (5.59375,0.125);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.64375,0.0) {53.7\%};
+\node[anchor=east] at (-.13,-0.51) {Improve roads and facilities};
+\fill[paleBlue] (0,-0.635) rectangle (0.8541666666666666,-0.385);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.9041666666666667,-0.51) {8.2\%};
+\node[anchor=east] at (-.13,-1.02) {Access bans and restrictions};
+\fill[paleBlue] (0,-1.145) rectangle (0.8437499999999999,-0.895);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.8937499999999999,-1.02) {8.1\%};
+\node[anchor=east] at (-.13,-1.53) {Standardize registration and licensing};
+\fill[paleBlue] (0,-1.655) rectangle (0.8125,-1.405);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.8625,-1.53) {7.8\%};
+\node[anchor=east] at (-.13,-2.04) {Improve rider conduct};
+\fill[paleBlue] (0,-2.165) rectangle (0.6041666666666666,-1.915);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.6541666666666667,-2.04) {5.8\%};
+\node[anchor=east] at (-.13,-2.55) {Improve rules and standards};
+\fill[paleBlue] (0,-2.675) rectangle (0.48958333333333337,-2.425);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.5395833333333334,-2.55) {4.7\%};
+\node[anchor=east] at (-.13,-3.06) {Protect road users' right of way};
+\fill[paleBlue] (0,-3.185) rectangle (0.4479166666666667,-2.935);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.4979166666666667,-3.06) {4.3\%};
+\node[anchor=east] at (-.13,-3.5700000000000003) {Regulate parking and charging};
+\fill[paleBlue] (0,-3.6950000000000003) rectangle (0.3854166666666667,-3.4450000000000003);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.4354166666666667,-3.5700000000000003) {3.7\%};
+\node[anchor=east] at (-.13,-4.08) {Other recommendations};
+\fill[paleBlue] (0,-4.205) rectangle (0.28125000000000006,-3.955);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.33125000000000004,-4.08) {2.7\%};
+\node[anchor=east] at (-.13,-4.59) {Improve public transit};
+\fill[paleBlue] (0,-4.715) rectangle (0.10416666666666667,-4.465);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.15416666666666667,-4.59) {1.0\%};
+\draw[rulegray] (0,-4.9799999999999995) -- (6.25,-4.9799999999999995);
+\draw[rulegray] (0.0,-4.9799999999999995) -- (0.0,-5.069999999999999);\node[anchor=north,font=\sffamily\scriptsize] at (0.0,-5.079999999999999) {0};
+\draw[rulegray] (3.125,-4.9799999999999995) -- (3.125,-5.069999999999999);\node[anchor=north,font=\sffamily\scriptsize] at (3.125,-5.079999999999999) {30};
+\draw[rulegray] (6.25,-4.9799999999999995) -- (6.25,-5.069999999999999);\node[anchor=north,font=\sffamily\scriptsize] at (6.25,-5.079999999999999) {60};
+\node[anchor=north,font=\sffamily\footnotesize,text=muted] at (3.125,-5.409999999999999) {Share of assignments (\%)};\end{tikzpicture}\end{center}
+\figcap{Figure 6. Share of 17,173 recommendation assignments, final slide 20. The model evaluation table contains no suggestion-specific validation score.}
+\qa{01 · Effective design}{Ranking locates the most common proposal first. The shared baseline serves precise comparison among the smaller categories.}
+\qa{02 · Truthful}{Some of the 12,310 texts with a recommendation carry more than one main category. Counting all 17,173 assignments gives 53.7\% for enforcement and oversight (9,219 assignments).}
+\qa{03 · Functional}{A reader can compare the broad enforcement group (53.7\%) with registration and licensing (7.8\%) or parking and charging (3.7\%).}
+\qa{04 · Beautiful}{A single accent draws attention to the leading category. Neutral labels let smaller proposals remain legible alongside it.}
+\qa{05 · Insightful}{A majority of assignments fall under a broad enforcement heading, yet that label leaves open who should enforce which rule. The source cloud includes lane clearance and registration, two quite different requests.}
+\evidence{Final presentation, slides 10, 12 and 20 • Final workbook, column N. Shares use the ten main recommendation categories.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{Where riders and other road users meet}\label{issues}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (-6.3,.58) {8,856 classifiable assignments};
+\node[anchor=east] at (-.13,0.0) {Competing with motor traffic};
+\fill[teal] (0,-0.125) rectangle (5.250000000000001,0.125);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.300000000000001,0.0) {16.8\%};
+\node[anchor=east] at (-.13,-0.51) {Lack of non-motorized infrastructure};
+\fill[paleBlue] (0,-0.635) rectangle (4.96875,-0.385);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.01875,-0.51) {15.9\%};
+\node[anchor=east] at (-.13,-1.02) {Parking or riding on sidewalks};
+\fill[paleBlue] (0,-1.145) rectangle (4.03125,-0.895);
+\node[anchor=west,font=\sffamily\footnotesize] at (4.08125,-1.02) {12.9\%};
+\node[anchor=east] at (-.13,-1.53) {Lack of road safety training};
+\fill[paleBlue] (0,-1.655) rectangle (3.5625000000000004,-1.405);
+\node[anchor=west,font=\sffamily\footnotesize] at (3.6125000000000003,-1.53) {11.4\%};
+\node[anchor=east] at (-.13,-2.04) {Ignoring traffic signals};
+\fill[paleBlue] (0,-2.165) rectangle (2.34375,-1.915);
+\node[anchor=west,font=\sffamily\footnotesize] at (2.39375,-2.04) {7.5\%};
+\node[anchor=east] at (-.13,-2.55) {Riding modified e-bikes};
+\fill[paleBlue] (0,-2.675) rectangle (2.25,-2.425);
+\node[anchor=west,font=\sffamily\footnotesize] at (2.3,-2.55) {7.2\%};
+\node[anchor=east] at (-.13,-3.06) {Entering restricted zones};
+\fill[paleBlue] (0,-3.185) rectangle (2.0624999999999996,-2.935);
+\node[anchor=west,font=\sffamily\footnotesize] at (2.1124999999999994,-3.06) {6.6\%};
+\node[anchor=east] at (-.13,-3.5700000000000003) {Cars parked in non-motorized lanes};
+\fill[paleBlue] (0,-3.6950000000000003) rectangle (1.8124999999999998,-3.4450000000000003);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.8624999999999998,-3.5700000000000003) {5.8\%};
+\node[anchor=east] at (-.13,-4.08) {Riding against traffic};
+\fill[paleBlue] (0,-4.205) rectangle (1.59375,-3.955);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.64375,-4.08) {5.1\%};
+\node[anchor=east] at (-.13,-4.59) {Obscured license plates};
+\fill[paleBlue] (0,-4.715) rectangle (1.34375,-4.465);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.39375,-4.59) {4.3\%};
+\node[anchor=east] at (-.13,-5.1) {Speeding};
+\fill[paleBlue] (0,-5.225) rectangle (1.15625,-4.975);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.20625,-5.1) {3.7\%};
+\node[anchor=east] at (-.13,-5.61) {Riding without a helmet};
+\fill[paleBlue] (0,-5.735) rectangle (0.9062499999999999,-5.485);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.9562499999999999,-5.61) {2.9\%};
+\draw[rulegray] (0,-6.0) -- (6.25,-6.0);
+\draw[rulegray] (0.0,-6.0) -- (0.0,-6.09);\node[anchor=north,font=\sffamily\scriptsize] at (0.0,-6.1) {0};
+\draw[rulegray] (3.125,-6.0) -- (3.125,-6.09);\node[anchor=north,font=\sffamily\scriptsize] at (3.125,-6.1) {10};
+\draw[rulegray] (6.25,-6.0) -- (6.25,-6.09);\node[anchor=north,font=\sffamily\scriptsize] at (6.25,-6.1) {20};
+\node[anchor=north,font=\sffamily\footnotesize,text=muted] at (3.125,-6.43) {Share of assignments (\%)};\end{tikzpicture}\end{center}
+\figcap{Figure 7. Final pain-point distribution, slide 15. The twelve percentages sum to 100.1\% at the displayed precision. The two leading labels together account for 32.7\%.}
+\qa{01 · Effective design}{The ranked bars put road-space competition, infrastructure and sidewalk use next to each other. A common baseline makes a 0.9 percentage-point difference visible.}
+\qa{02 · Truthful}{The final workbook has 6,060 records with a core pain-point label and 8,856 assignments. Of these, 1,488 concern competition with motor traffic and 1,406 identify an infrastructure gap.}
+\qa{03 · Functional}{A planner can compare infrastructure gaps (15.9\%) and cars parked in non-motorized lanes (5.8\%) without locating a colour in a twelve-item legend.}
+\qa{04 · Beautiful}{The white space between bars and short, level labels keep twelve categories readable. A single accent replaces twelve competing colours.}
+\qa{05 · Insightful}{The top two labels describe connected aspects of everyday travel, but their sum is a share of labels. The same passage could have received both assignments, which rules out a “one in three riders” interpretation.}
+\evidence{Final workbook, column G • Final presentation, slide 15. Its word cloud also names registration and enforcement concerns.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{Why a penalty dominates the event chart}\label{events}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (-6.3,.58) {4,506 classifiable assignments};
+\node[anchor=east] at (-.13,0.0) {Impoundment or official penalty};
+\fill[teal] (0,-0.125) rectangle (5.739583333333333,0.125);
+\node[anchor=west,font=\sffamily\footnotesize] at (5.789583333333333,0.0) {55.1\%};
+\node[anchor=east] at (-.13,-0.51) {Traffic crash};
+\fill[paleBlue] (0,-0.635) rectangle (1.53125,-0.385);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.58125,-0.51) {14.7\%};
+\node[anchor=east] at (-.13,-1.02) {Demand for e-bike purchases};
+\fill[paleBlue] (0,-1.145) rectangle (1.1041666666666667,-0.895);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.1541666666666668,-1.02) {10.6\%};
+\node[anchor=east] at (-.13,-1.53) {E-bike sales};
+\fill[paleBlue] (0,-1.655) rectangle (0.9791666666666667,-1.405);
+\node[anchor=west,font=\sffamily\footnotesize] at (1.0291666666666668,-1.53) {9.4\%};
+\node[anchor=east] at (-.13,-2.04) {Death in a crash};
+\fill[paleBlue] (0,-2.165) rectangle (0.37500000000000006,-1.915);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.42500000000000004,-2.04) {3.6\%};
+\node[anchor=east] at (-.13,-2.55) {Hit-and-run};
+\fill[paleBlue] (0,-2.675) rectangle (0.27083333333333337,-2.425);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.32083333333333336,-2.55) {2.6\%};
+\node[anchor=east] at (-.13,-3.06) {Injury in a crash};
+\fill[paleBlue] (0,-3.185) rectangle (0.25,-2.935);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.3,-3.06) {2.4\%};
+\node[anchor=east] at (-.13,-3.5700000000000003) {Fire};
+\fill[paleBlue] (0,-3.6950000000000003) rectangle (0.16666666666666669,-3.4450000000000003);
+\node[anchor=west,font=\sffamily\footnotesize] at (0.21666666666666667,-3.5700000000000003) {1.6\%};
+\draw[rulegray] (0,-3.96) -- (6.25,-3.96);
+\draw[rulegray] (0.0,-3.96) -- (0.0,-4.05);\node[anchor=north,font=\sffamily\scriptsize] at (0.0,-4.06) {0};
+\draw[rulegray] (3.125,-3.96) -- (3.125,-4.05);\node[anchor=north,font=\sffamily\scriptsize] at (3.125,-4.06) {30};
+\draw[rulegray] (6.25,-3.96) -- (6.25,-4.05);\node[anchor=north,font=\sffamily\scriptsize] at (6.25,-4.06) {60};
+\node[anchor=north,font=\sffamily\footnotesize,text=muted] at (3.125,-4.39) {Share of assignments (\%)};\end{tikzpicture}\end{center}
+\figcap{Figure 8. Eight classifiable event and outcome categories on final slide 16. The slide’s taxonomy includes commercial activity. Some event labels can apply to the same passage.}
+\qa{01 · Effective design}{A ranked horizontal scale makes the penalty category’s 55.1\% share readable next to the 14.7\% crash share.}
+\qa{02 · Truthful}{The final workbook contains 4,506 core event assignments across 4,195 records. Penalties account for 2,484 assignments and crashes for 664. A crash can also carry an injury or fatality label.}
+\qa{03 · Functional}{The reader can distinguish crash-related outcomes from demands to buy (10.6\%) and sales (9.4\%). That distinction determines which rows are relevant to a safety question.}
+\qa{04 · Beautiful}{The consistent type and bar spacing match the preceding issue chart. Numeric axis labels make the broader scale on this page clear.}
+\qa{05 · Insightful}{An administrative consequence can be more visible in discourse than a collision. That observation helps explain why a text corpus and a police crash register tell different stories.}
+The deck’s accompanying word cloud gives “vehicle and parts theft” prominence among newly identified expressions. It carries no numeric count or share. Its prominence cannot displace the penalty category in the distribution above.
+
+\evidence{Final workbook, column I • Final presentation, slides 12 and 16. The reported micro-precision for incidents is 0.41 and micro-recall is 0.86.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{What the map and place names reveal}\label{map}
+\begin{center}\includegraphics[width=\linewidth]{figures/district-map.pdf}\end{center}
+\figcap{Figure 9. Original district and place-name graphic, final slide 17. Legend bands are district mentions. The surrounding names are expressions found in the texts; their positions on the page are typographic.}
+\qa{01 · Effective design}{The district map locates broad areas of discussion. The adjoining word cloud gives a vocabulary for the streets, facilities and landmarks behind those area names.}
+\qa{02 · Truthful}{The legend identifies Tianhe and Baiyun in its highest band, approximately 250–280 mentions. The printed interval endpoints touch and exact district counts are unavailable from the map. A phrase such as “Metro Entrance” has no single coordinate.}
+\qa{03 · Functional}{The map guides a reader toward districts to inspect. Names such as Hedong Bridge and Zhongda Fabric Market suggest specific follow-up searches. The text around the map does not locate those sites geographically.}
+\qa{04 · Beautiful}{A restrained blue map and gray cloud separate the two layers. Some smaller words have low contrast at report size, so the main text names the examples used in interpretation.}
+\qa{05 · Insightful}{A district and a facility type answer different planning questions. Pairing them suggests checking station access and crossings. Connecting a specific name to a shaded district requires returning to the source text.}
+\evidence{Final presentation, slide 17. The colouring represents mention counts, with no population, trip or road-length adjustment.}
+\clearpage
+\kicker{Project Individual Contributions – Storytelling with Data}\subsection{The district pattern changes with the outcome}\label{eventheat}
+\begin{center}\begin{tikzpicture}[x=2.46cm,y=.72cm,font=\sffamily\small]
+\node[font=\sffamily\footnotesize] at (0,.67) {Penalty / seizure};
+\node[font=\sffamily\footnotesize] at (1,.67) {Traffic accident};
+\node[font=\sffamily\footnotesize] at (2,.67) {Fire};
+\node[anchor=east] at (-.58,0) {Baiyun};
+\fill[teal!93!white] (-0.49,-0.47) rectangle (0.49,0.47);\node[text=white] at (0,0) {67};
+\fill[teal!16!white] (0.51,-0.47) rectangle (1.49,0.47);\node[text=ink] at (1,0) {6};
+\fill[teal!0!white] (1.51,-0.47) rectangle (2.49,0.47);\node[text=ink] at (2,0) {\textperiodcentered};
+\node[anchor=east] at (-.58,-1) {Panyu};
+\fill[teal!92!white] (-0.49,-1.47) rectangle (0.49,-0.53);\node[text=white] at (0,-1) {66};
+\fill[teal!14!white] (0.51,-1.47) rectangle (1.49,-0.53);\node[text=ink] at (1,-1) {5};
+\fill[teal!9!white] (1.51,-1.47) rectangle (2.49,-0.53);\node[text=ink] at (2,-1) {1};
+\node[anchor=east] at (-.58,-2) {Liwan};
+\fill[teal!59!white] (-0.49,-2.4699999999999998) rectangle (0.49,-1.53);\node[text=ink] at (0,-2) {40};
+\fill[teal!33!white] (0.51,-2.4699999999999998) rectangle (1.49,-1.53);\node[text=ink] at (1,-2) {20};
+\fill[teal!9!white] (1.51,-2.4699999999999998) rectangle (2.49,-1.53);\node[text=ink] at (2,-2) {1};
+\node[anchor=east] at (-.58,-3) {Haizhu};
+\fill[teal!49!white] (-0.49,-3.4699999999999998) rectangle (0.49,-2.5300000000000002);\node[text=ink] at (0,-3) {32};
+\fill[teal!18!white] (0.51,-3.4699999999999998) rectangle (1.49,-2.5300000000000002);\node[text=ink] at (1,-3) {8};
+\fill[teal!21!white] (1.51,-3.4699999999999998) rectangle (2.49,-2.5300000000000002);\node[text=ink] at (2,-3) {10};
+\node[anchor=east] at (-.58,-4) {Nansha};
+\fill[teal!13!white] (-0.49,-4.47) rectangle (0.49,-3.5300000000000002);\node[text=ink] at (0,-4) {4};
+\fill[teal!12!white] (0.51,-4.47) rectangle (1.49,-3.5300000000000002);\node[text=ink] at (1,-4) {3};
+\fill[teal!11!white] (1.51,-4.47) rectangle (2.49,-3.5300000000000002);\node[text=ink] at (2,-4) {2};\end{tikzpicture}\end{center}
+\figcap{Figure 10. Selected event assignments from final slide 19. Darker shading means a higher printed count (maximum shown, 67). Dots reproduce the source symbol. The complete 11 \(\times\) 8 matrix appears on p.~\pageref{eventmat}.}
+\qa{01 · Effective design}{Three outcome columns use the same colour scale and one set of row labels. Penalties, traffic accidents and fires can be read independently.}
+\qa{02 · Truthful}{Baiyun’s 67 and Panyu’s 66 are explicit counts of penalty/seizure assignments. A dot is kept distinct from a measured zero. The selected rows and columns are identified in the caption.}
+\qa{03 · Functional}{Scanning the accident column finds 20 in Liwan and 6 in Baiyun. Scanning the fire column finds 10 in Haizhu. The reader can compare outcomes without estimating area from a map.}
+\qa{04 · Beautiful}{A single ordered ramp emphasizes the largest values. Numbers preserve differences between pale cells that would be difficult to distinguish by colour.}
+\qa{05 · Insightful}{A district with many penalty mentions need not have the most crash mentions. Choosing one combined “worst district” score would conceal that difference. Time-matched records and counts of trips would be needed to compare risks.}
+In a planning meeting, these columns could lead to different follow-ups: an enforcement-process review, a comparison with recorded crashes, or a review of independently documented fire reports.
+
+\evidence{Final presentation, slide 19. Source-preserving matrix and category definitions on p.~\pageref{eventmat}.}
+\clearpage
+\kicker{Team final report}\section{Project Learning – Collective and Personal}\label{learning}
+\lead{The most important shared lesson came from following a single claim all the way back to its unit. A count can be exactly right in a chart and still be a poor answer to the question an audience asks.}
+\subhead{Learning to ask what a number counts}
+“Stronger enforcement” occupies 53.7\% of 17,173 suggestion assignments. Reading that figure in a slide rehearsal invites an apparently simple paraphrase: most residents want stronger enforcement. The project itself offers two reasons to choose more precise wording. People can generate several texts, and a text can receive several suggestion labels. The defensible statement concerns coded suggestions. That change of subject preserves what the chart actually measures.
+
+\subhead{Learning to read model performance alongside the picture}
+The incident classifier combines 0.86 recall with 0.41 precision. A team member building a search interface might welcome that breadth because a reviewer can discard irrelevant candidates. A team member reporting an incident count needs to know how many erroneous assignments enter it. One pair of scores leads to different choices for those two tasks.
+
+\subhead{Learning to preserve the chain of evidence}
+The final workbook explains how a row becomes one or two entries in the Sankey, and its category counts reproduce the citywide charts. The public archive records an earlier set of labels. Tracing why a particular text was recoded or removed between the two versions would require the intermediate decisions.
+
+The personal accounts on the next two pages paraphrase slides 24 and 25. They are attributed to their speakers. The accompanying project examples explain how each lesson appears in the work.
+
+\evidence{Final presentation, slides 12, 20 and 23–25 • Verified public workbook and final figure counts.}
+\clearpage
+\kicker{Project Learning – Collective and Personal}\subsection{Personal learning in coordination and review}\label{personal1}
+\subhead{Xu Zheng · Looking beyond one source}
+Xu’s reflection connects the text-mining workflow to the need for cross-validation across sources. A single platform makes it possible to study a large volume of discussion quickly. It leaves open whether similar issues have the same prominence at a street corner, in a transport survey or in an official register. The project’s field material and transport reports provide starting points for checking that distinction.
+
+The counts on page~\pageref{story1} give the coordinator a concrete example. Counting each speaker role separately explains why 23 records contribute twice to each side of the Sankey.
+
+\subhead{Tang I Choi · Understanding what cleaning changes}
+Tang emphasized the work between raw comments and usable records: collecting a large corpus, identifying repeated or off-topic material, then seeing how semantic labels feed a Sankey or a map. That experience makes cleaning part of the interpretation. A rule that removes a contextless reply changes what the model is asked to classify.
+
+The public workbook illustrates the point. Exact text comparison and comparison after trimming whitespace find different numbers of distinct values. Neither test, on its own, identifies a comment that only repeats another user’s position from the surrounding thread.
+
+\subhead{Tan Min Fai Micky · Checking categories by dimension}
+Tan’s reflection emphasized that a model label is useful only if reviewers understand the rule behind it. Looking at errors by dimension reveals where the model confuses types and where it misses a stance. The six scores on page~\pageref{validation} make that lesson concrete. A single average would conceal a substantial difference between naming an administrative area and interpreting an attitude.
+
+For a future validation round, an overlapping set of independently coded examples would also make visible the disagreement that persists even before the model enters the comparison.
+
+\evidence{Personal learning paraphrased from final presentation, slide 24. Supporting examples from the public workbook and slide 12.}
+\clearpage
+\kicker{Project Learning – Collective and Personal}\subsection{Personal learning in development and communication}\label{personal2}
+\subhead{Kou Chi Wai · Connecting data, geography and society}
+Kou described learning to turn unstructured text into structured material that could be examined across data science, geography and sociology. The geography fields show why all three perspectives matter. A text can name a city, an entrance or a district. A map needs a spatial unit, while a social interpretation needs to know why the writer mentioned it. A technical parser that returns a string resolves only part of the problem.
+
+\subhead{Deng Bo Rui · Choosing a form for a question}
+Deng reflected on the practical differences among maps, pie charts, Sankey diagrams and word clouds. A map gives district context; a distribution chart shows category composition; a flow diagram connects labels; a word cloud introduces recurring vocabulary. Building the figures helped Deng see why the choice of form affects how quickly readers can recover an answer.
+
+A report page makes a different demand from a projected slide. The full district heatmap supports lookup, while a four-column excerpt with printed values makes an oral or written comparison easier to follow. Both views can preserve the same cell values.
+
+\subhead{Xie Zhi Quan · Taking responsibility for the claim}
+Xie described data-driven governance as a series of concrete decisions about what to count, which labels to assign and what the results support. A language model made the large collection readable at scale. Human reviewers still had to decide whether a category made sense and whether the narrative accurately described it.
+
+The difference between the event chart and the surrounding word cloud is one example. The chart quantifies established classes. The cloud introduces newly identified expressions, including theft. Giving both their proper role makes the presentation more informative and avoids attributing a percentage to an uncounted phrase.
+
+\evidence{Personal learning paraphrased from final presentation, slide 25. Examples draw on slides 16–19 and the public workbook.}
+\clearpage
+\kicker{Team final report}\section{Project Manual – README for Verification}\label{manual}
+\lead{The local final workbook and Python with openpyxl are sufficient to reproduce the corpus count, label totals and speaker--stance counts offline. Run both Python blocks in the same session, starting in the report directory.}
+\subhead{1. Identify the final workbook and load Sheet1}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framerule=.8pt,framesep=3mm]
+from pathlib import Path
+from hashlib import sha256
+from openpyxl import load_workbook
+
+file = next(p for p in Path(".").rglob("*.xlsx")
+            if sha256(p.read_bytes()).hexdigest().startswith(
+                "0a4715f1dc35eafbb2dc65d8a4853119"))
+assert sha256(file.read_bytes()).hexdigest() == (
+    "0a4715f1dc35eafbb2dc65d8a4853119"
+    "914ff17920a7dea9dc6c92d1897d0ab8")
+print(file)
+book = load_workbook(file, read_only=True, data_only=True)
+header, *rows = book["Sheet1"].values
+book.close()
+assert (len(rows), len(header)) == (20314, 15)
+assert len({row[0] for row in rows}) == 20314
+\end{Verbatim}
+The digest identifies the exact file whatever its filename; the printed path shows which workbook was matched. Sheet1 contains a header followed by 20,314 records with distinct serial numbers in column A.
+
+\subhead{2. Identify the earlier public workbook}
+The separately \href{https://github.com/KarryTsuen/CISC7204-MC636838-2026GitHub/blob/2cd4a6586b847168858570bedb545c986b68af71/rednote-ebike-guangzhou-dataset.xlsx}{archived workbook at revision \texttt{2cd4a658}} has 11 fields. Its SHA-256 is printed below. Page~\pageref{manualcounts} gives the row and label checks for that version.
+
+{\small\ttfamily d99917c7f1d0bd2328e572f5028c16ade27f8c8294ab0fd6153b937b9224755f\par}
+\evidence{Local final workbook, Sheet1, A--O. Public workbook, revision 2cd4a658, Sheet1, A--K.}
+\clearpage
+\kicker{Project Manual – README for Verification}\subsection{Verify the workbook at row and label level}\label{manualcounts}
+\lead{These checks apply to the pinned public workbook. Start with its serial numbers and text, then count the usable terms in the two multi-label fields.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.23\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+\textbf{Output or check} & \textbf{Expected result} & \textbf{Interpretation} \\
+\midrule
+rows / fields & 22,127 / 11 & Exclude the header and check column order against the public dictionary. \\
+distinct\_verbatim\_texts / distinct\_stripped\_texts & 22,103 / 22,038 & Whitespace affects potential text matches. Original text is retained for both checks. \\
+issue\_assignments / event\_assignments & 7,825 / 3,774 & Each distinct usable label within a row contributes one assignment to its field. \\
+Both issue and event / issue only / event only / neither & 1,074 / 4,028 / 2,387 / 14,638 & Four mutually exclusive row counts sum to 22,127. Records can supply evidence in both fields. \\
+Both geography fields / administrative only / specific only / neither & 1,548 / 4,482 / 398 / 15,699 & This partition reproduces Figure 4. It describes field coverage before geocoding. \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{Follow one calculation}
+The incident field for a row may contain both crash and injury separated by a vertical bar. Trim the tokens, exclude the declared missing markers and count each retained category once per row. This means 3,774 event assignments can arise from 3,461 records with at least one event label (1,074 + 2,387). The ratio is about 1.09 assignments per event-bearing record.
+
+The appendix gives the public six-category event breakdown. Comparing it with the eight-category final figure is a version check. Attempting to force equal totals by adding guessed records would conceal the change in taxonomy.
+
+\evidence{Historical public-workbook checks, Sheet1. Field definitions and marker rules appear on page~\pageref{dictionary}.}
+\clearpage
+\kicker{Project Manual – README for Verification}\subsection{Check the final exhibits and rebuild the PDF}\label{manualfig}
+\subhead{3. Replicate the chart totals from final labels}
+Continue with \texttt{rows} from page~\pageref{manual}. Columns G, I and N contain established pain points, established events and main suggestions. The missing values below are a blank and the Chinese markers for “none” and “unidentifiable.”
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framerule=.8pt,framesep=3mm]
+from collections import Counter
+missing = {"", "\u65e0", "\u65e0\u6cd5\u8bc6\u522b"}
+def labels(cell):
+    return {t.strip() for t in (cell or "").split("|")} - missing
+
+for col in (6, 8, 13):                  # G, I, N (zero-based)
+    counts = Counter(t for r in rows for t in labels(r[col]))
+    usable = sum(bool(labels(r[col])) for r in rows)
+    print(usable, sum(counts.values()), counts.most_common(1))
+
+flows = Counter((speaker, r[5]) for r in rows
+                for speaker in labels(r[4]))
+print(sum(len(labels(r[4])) == 2 for r in rows))
+print(sum(flows.values()))
+\end{Verbatim}
+G yields 6,060 rows and 8,856 assignments, I yields 4,195 and 4,506, and N yields 12,310 and 17,173. Dividing each leading count (1,488, 2,484 and 9,219, respectively) by the assignments for its field reproduces 16.8\%, 55.1\% and 53.7\%. The 23 rows with two speaker labels each contribute the same stance twice, giving 20,337 speaker--stance pairs in Figure~2.
+\subhead{4. Rebuild the PDF}
+The compiled report, the notebooks and the datasets are archived at \url{\repourl}. The command below reproduces this PDF from the source in that archive.
+Run the following command twice from the report directory, keeping the accompanying \texttt{figures/} folder in place. Check the page count in the compiled PDF and follow the links in its contents.
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framerule=.8pt,framesep=3mm]
+xelatex cisc7204-Class_A-Team_02-FinalReport.tex
+\end{Verbatim}
+\evidence{Final workbook calculations using Sheet1, columns E, F, G, I and N.}
+\clearpage
+\kicker{Project Manual – README for Verification}\subsection{Team files for a full experimental rerun}\label{reserved}
+\lead{The folder \texttt{Steps for Data Screening\ \ and Modelling} contains 17 Python files across 11 numbered stages. Their input and output references document how the team prepared and classified the material.}
+\subhead{Collection and classification}
+Stages 1--4 cover collection, export, duplicate removal and initial noise screening. Stage 5 assigns semantic labels using DeepSeek. Stage 6 screens pure-hashtag and unrelated texts. Stage 7 extracts incident descriptions by discussion group. Stages 8 and 9 extract suggestions and expand the event and pain-point categories. The final workbook preserves both established and additional labels.
+
+\subhead{Final revisions}
+Stage 10A lists six helper scripts for resale posts, restricted zones and dual roles, pedestrian identity and stance, stance consolidation, neutral cases and final label corrections. The six files are absent from the supplied folder. Stage 10B records the change to the motorist label. Reconstructing the number of deletions at each step would also require the intermediate datasets, filtering logs and a raw-to-final row crosswalk.
+
+\subhead{Validation inputs}
+Stage 11A samples entire discussion groups with seed 42. Stage 11B matches three annotation files to model rows by trimmed text, using the first model row for repeated strings. It scores role, stance, issues and events. It reads both location fields, but contains no scoring routine for them. The annotation files and matched cases are missing. The 584 matches and six scores on page~\pageref{validation} come from the presentation.
+
+\evidence{Numbered scripts in the project folder, particularly 10A, 10B, 11A and 11B. The final workbook is identified on page~\pageref{manual}.}
+\clearpage
+\kicker{Team final report}\section{Project Appendices – Technical Material and Sources}\label{dictionary}
+\subhead{A. Public workbook data dictionary}
+The positions below refer to Sheet1 of the pinned public archive. The English names translate the original Chinese headers. The local final workbook uses a different column order.
+
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.29\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.52\linewidth}@{}}
+\toprule
+\textbf{Column} & \textbf{Field} & \textbf{Meaning and reproducible handling} \\
+\midrule
+A & Serial number & Row identifier within the workbook. All 22,127 are distinct. \\
+B & Post ID & Links some records to a post. There are 2,779 distinct nonempty values and 1,103 missing cells. \\
+C & Original text & Source string used for duplicate-text checks. Preserve the verbatim value alongside any normalized comparison value. \\
+D–E & Group ID / new ID & Grouping and remapped identifiers. Both contain missing entries, so neither is a universal record key. \\
+F & Speaker type & One of six observed labels in this version. The label translated “pedestrian” is the most frequent. \\
+G & Stance & Eight observed values including an unidentifiable category. Keep that category when describing coverage. \\
+H & Governance pain-point type & One or more terms separated by a vertical bar. Excluding missing markers gives twelve distinct usable labels. \\
+I & Event type and consequence & Pipe-separated outcome or incident labels. The public version contains six usable categories. \\
+J & City and administrative district & May contain more than one name, multiple levels or places outside Guangzhou. \\
+K & Specific location & May contain a named site, a generic feature, several tokens or a missing marker. \\
+\bottomrule\end{tabular}}\par\medskip
+The public-workbook counts exclude blank labels and the Chinese markers for “none” and “unidentifiable” from multi-label fields. The speaker and stance frequencies retain the categorical values as recorded. The archive ends at column K. The final workbook includes separate columns for recommendation categories and subcategories.
+
+\evidence{A–K refer to the public archive at commit 2cd4a658. See the verification manual for the public workbook’s checksum.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{B. Comparing the public and presentation taxonomies}\label{labels}
+\lead{An assignment count is reproducible only with its label dictionary. Counting each usable event token once in each public row gives the following distribution.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.23\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+\textbf{Public event label, translated} & \textbf{Assignments} & \textbf{Share of 3,774} \\
+\midrule
+Vehicle impounded or official penalty & 2,602 & 68.95\% \\
+Traffic crash & 689 & 18.26\% \\
+Death in a crash & 181 & 4.80\% \\
+Hit-and-run & 121 & 3.21\% \\
+Injury in a crash & 111 & 2.94\% \\
+Fire & 70 & 1.85\% \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{What changed in the final exhibit}
+In the final workbook, purchase requests (476 assignments) and sales (422) together account for 19.9\% of 4,506 core event assignments. The rounded shares printed on slide 16 are 10.6\% and 9.4\%. Penalties and crashes lead in both workbooks.
+
+The public archive contains 7,825 pain-point assignments. Competition with motor traffic (1,384) and insufficient cycling infrastructure (1,304) lead in the public workbook. They also lead in the final workbook, with 1,488 and 1,406 of the 8,856 assignments.
+
+In the public workbook, 5,102 rows have a usable pain-point label and 3,461 have a usable event label. Of these, 1,074 have both. Their union is 7,489 rows, leaving 14,638 with neither.
+
+\evidence{Public workbook, columns H and I • Final workbook, columns G and I • Final presentation, slides 15–16.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{C. Full district-by-issue cross-tabulation}\label{painmat}
+The 12 columns below follow the order of slide 18. Each number is a printed district–issue count. A dot preserves a dot in the source image. The deck’s colour scale begins at zero, but the text does not explicitly define the dot. This transcription therefore retains the symbol.
+
+\par\medskip{\sffamily\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4.4pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}\toprule District & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\\midrule
+Tianhe & 33 & 39 & 24 & 11 & 11 & 11 & 9 & 10 & 8 & 3 & 6 & 5\\
+Baiyun & 16 & 14 & 13 & 12 & 10 & 11 & 7 & 8 & 6 & 4 & 5 & 5\\
+Panyu & 13 & 10 & 6 & 6 & 8 & 7 & 4 & 3 & 2 & 4 & 1 & 1\\
+Liwan & 25 & 16 & 11 & 13 & 8 & 13 & 5 & 8 & 5 & 7 & 3 & 2\\
+Haizhu & 17 & 10 & 18 & 11 & 12 & 7 & 10 & 4 & 5 & 3 & 5 & 1\\
+Yuexiu & 14 & 11 & 11 & 6 & 9 & 8 & 10 & 6 & 3 & 2 & 3 & 3\\
+Huangpu & 2 & 4 & 2 & 1 & 4 & 2 & 1 & 3 & \textperiodcentered & 3 & \textperiodcentered & 1\\
+Nansha & 8 & 9 & 3 & 6 & 1 & 1 & \textperiodcentered & 1 & 1 & 1 & \textperiodcentered & \textperiodcentered\\
+Conghua & 1 & 1 & \textperiodcentered & 1 & 2 & 2 & 1 & \textperiodcentered & \textperiodcentered & 1 & \textperiodcentered & 1\\
+Huadu & \textperiodcentered & \textperiodcentered & \textperiodcentered & 1 & \textperiodcentered & 1 & 2 & 1 & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered\\
+Zengcheng & 1 & 1 & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered\\
+\bottomrule\end{tabular*}}\par\medskip
+
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Columns 1–6} & \textbf{Columns 7–12} \\
+\midrule
+1 · Riding in motor-vehicle lanes & 7 · Disobeying traffic signals \\
+2 · Lack of cycling infrastructure & 8 · Cars parked in bike lanes \\
+3 · Parking or riding on sidewalks & 9 · Wrong-way riding \\
+4 · Entering restricted zones & 10 · Riding without a helmet \\
+5 · Lack of road-safety training & 11 · Speeding \\
+6 · Riding modified e-bikes & 12 · Obscured licence plates \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{Reading across and down}
+Tianhe has 39 assignments in column 2. In the same column Liwan has 16 and Baiyun 14. Reading across Liwan instead shows 25 assignments in column 1, the largest printed value in that row. These two reading directions produce different, locally meaningful comparisons.
+
+The numerical cells sum to 722. Matching district names in either final-workbook location field (K or L) yields 633 district–issue assignments. The exact rule linking records to the slide cells remains undocumented. We retain the slide’s counts for the district comparison.
+
+\evidence{Final presentation, slide 18, entire 11 \(\times\) 12 matrix. Dots preserve the marks on the slide.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{D. Full district-by-event cross-tabulation}\label{eventmat}
+The final incident heatmap includes enforcement outcomes, traffic accidents, market activity, fires and crash consequences. Its columns are ordered differently from the ranked bars on page~\pageref{events}. Follow the definitions immediately below the table.
+
+\par\medskip{\sffamily\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4.4pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule District & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+Tianhe & 60 & 10 & 12 & 9 & 4 & 1 & 5 & \textperiodcentered\\
+Baiyun & 67 & 6 & 9 & 7 & \textperiodcentered & 1 & 1 & 1\\
+Panyu & 66 & 5 & 9 & 7 & 1 & \textperiodcentered & \textperiodcentered & 2\\
+Liwan & 40 & 20 & 2 & 1 & 1 & 5 & 2 & 4\\
+Haizhu & 32 & 8 & 4 & 1 & 10 & 4 & 5 & 1\\
+Yuexiu & 29 & 5 & 4 & 2 & \textperiodcentered & 1 & \textperiodcentered & \textperiodcentered\\
+Huangpu & 21 & 2 & 3 & 2 & \textperiodcentered & 1 & \textperiodcentered & \textperiodcentered\\
+Nansha & 4 & 3 & 3 & 5 & 2 & 1 & \textperiodcentered & \textperiodcentered\\
+Conghua & 12 & \textperiodcentered & 1 & \textperiodcentered & \textperiodcentered & \textperiodcentered & \textperiodcentered & 1\\
+Huadu & 2 & 1 & 2 & 4 & \textperiodcentered & \textperiodcentered & 1 & \textperiodcentered\\
+Zengcheng & 1 & \textperiodcentered & 2 & 3 & \textperiodcentered & 1 & \textperiodcentered & \textperiodcentered\\
+\bottomrule\end{tabular*}}\par\medskip
+
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Columns 1–4} & \textbf{Columns 5–8} \\
+\midrule
+1 · Penalty or vehicle seizure & 5 · Fires \\
+2 · Traffic accidents & 6 · Fatality \\
+3 · Demand for buying e-bikes & 7 · Injuries \\
+4 · Selling e-bikes & 8 · Hit-and-run \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{An interpretable comparison}
+Baiyun and Panyu have 67 and 66 penalty assignments. Their accident cells contain 6 and 5. Liwan has fewer penalty assignments (40) and a larger accident cell (20). Haizhu’s fire cell is 10, the largest number displayed in that column. These observations describe how reported categories distribute across named districts.
+
+The numerical cells sum to 542. Searching either final-workbook location field (K or L) for district names yields 521 district–event assignments. The original district linkage remains unverified. Several comments can discuss one crash, and one crash can carry several outcome labels.
+
+The comparison in Figure 10 uses five of these rows. Keeping the full matrix makes it possible to check whether a statement about the excerpt also holds in the other districts.
+
+\evidence{Final presentation, slide 19, entire 11 \(\times\) 8 matrix. Dot conventions are identical to Appendix C.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{E. The two margins of the speaker–stance Sankey}\label{margins}
+\lead{The slide prints separate totals for speaker and stance. To recover a band’s value, use the two labels on the same record in the final workbook.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.12\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.38\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Speaker category} & \textbf{Entries} & \textbf{Stance category} & \textbf{Entries} \\
+\midrule
+Residents & 12,451 & Supports e-bikes & 1,739 \\
+E-bike owners & 4,582 & Supports regulation by authorities & 2,249 \\
+Potential riders & 1,271 & Neutral & 4,090 \\
+Pedestrians & 1,169 & Unfamiliar with enforcement rules & 1,941 \\
+Motorists and passengers & 490 & Unclear stance & 2,871 \\
+Relevant authorities & 211 & Negative comment only & 4,060 \\
+News media & 88 & Opposes e-bikes & 3,387 \\
+Out-of-town visitors & 75 &   &   \\
+Total & 20,337 & Total & 20,337 \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{What can be calculated}
+Residents account for 61.2\% of the speaker-role assignments, and e-bike owners for 22.5\%. On the stance side, neutral and negative-comment-only together account for 8,150 of 20,337 assignments (40.1\%).
+
+\subhead{What the linked labels add}
+Support for regulation by authorities appears in 275 of 4,582 e-bike-owner assignments (6.0\%) and 1,658 of 12,451 resident assignments (13.3\%). These shares describe the texts assigned to each role. The reported stance micro-F1 of 0.45 limits how precisely the two groups can be compared.
+
+The earlier public speaker field contains 16,396 assignments to the category translated as pedestrian. The final diagram separately displays residents and pedestrians. A comparison across versions needs a documented mapping between the speaker taxonomies.
+
+\evidence{Final presentation, slide 14 • Final workbook, columns E and F • Public archive, column F for the earlier speaker labels.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{F. Matching, precision, recall and agreement}\label{scoring}
+\lead{A change in the matching rule can alter a score even when the model has produced exactly the same predictions. The team matched by post text. The public workbook contains repeated text, so a defensible rerun would first examine candidate matches.}
+\subhead{Make the unit of comparison explicit}
+Retain the original strings and identifiers from the reference and model files. Record unique matches, unmatched items and ambiguous matches separately before scoring. Apply the same label dictionary to both sides. For a multi-label field, compare sets of labels within an item. A reference set containing crash and injury and a model set containing crash and fire give one true positive, one false positive and one false negative. This is an illustrative example.
+
+\[ P_{\rm micro}=\frac{\sum TP}{\sum TP+\sum FP}, \qquad R_{\rm micro}=\frac{\sum TP}{\sum TP+\sum FN}, \qquad F_1=\frac{2PR}{P+R}. \]
+Substitute the reported incident precision and recall of 0.41 and 0.86. Their harmonic mean is approximately 0.555, consistent with a displayed F1 of 0.55 given rounding of both inputs. The original unrounded confusion counts determine the exact figure. Macro-F1 instead averages class-specific F1 scores and needs the underlying class counts or per-class scores.
+
+\subhead{Why kappa needs another kind of input}
+For two human raters coding the same items, Cohen’s kappa uses observed agreement and expected agreement under their marginal category frequencies. Disjoint assignments cannot provide paired human decisions. Human-to-model scores answer another question. A future overlap sample should preserve each person’s independent decisions before adjudication and report both raw agreement and kappa. [7]
+
+\evidence{Final presentation, slides 9 and 12 • Cohen (1960) [7]. The worked two-label example is illustrative.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{G. Place names and sensitivity to tokenization}\label{places}
+\lead{An exact-cell search and a token search answer different questions. The latter finds a place even when the same field names a second location. The difference can be measured in the public workbook.}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.39\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.24\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\toprule
+\textbf{Specific-place value, translated} & \textbf{Cell contains only this value} & \textbf{Rows containing this exact token} \\
+\midrule
+Metro entrance & 150 & 201 \\
+Inner Ring Road & 38 & 62 \\
+Overpass & 37 & 64 \\
+Jiahe Wanggang & 23 & 24 \\
+Hedong Bridge, shorter form & 19 & 25 \\
+Hedong Bridge, longer form & 16 & 19 \\
+Zhongda Fabric Market & 18 & 25 \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{What a place dictionary would change}
+The two Hedong Bridge strings differ in Chinese by the character meaning “large.” A token-union query for either form finds 44 records. Treating them as two search strings is reproducible. Deciding they always identify the same physical facility requires a gazetteer match and a look at context. Overpass and metro entrance are generic terms with an additional ambiguity: one term can refer to many structures.
+
+The public workbook contains 463 records with more than one usable specific-place token. This explains why exact-cell searches undercount several names. It also explains why assigning each mention in such a row to the first district listed can create false district–site pairs.
+
+A practical location table would keep the source string, normalized alias, candidate site, administrative unit and a confidence or review status. An analyst could then retain useful generic expressions for thematic reading while reserving point mapping for resolved sites.
+
+\evidence{Public workbook, Sheet1 column K. For the token counts, split the field at each vertical bar, trim whitespace and count each matching row once per search term.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{H. Project source register and figure provenance}\label{sources}
+\par\smallskip{\small\sffamily\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}@{\hspace{.027\linewidth}}>{\raggedright\arraybackslash}p{0.65\linewidth}@{}}
+\toprule
+\textbf{Project record} & \textbf{Use and locator} \\
+\midrule
+Revised pair proposal & Earlier scope, source archive and candidate coding scheme. Establishes how the individual pair project entered the six-person proposal. \\
+Team project proposal & Fifteen-page project baseline. Research questions on pp. 3–6, sources on pp. 7–8, tasks and targets on pp. 9–11, roles and schedule on pp. 12–13. \\
+First team meeting minutes & 29 October 2026, completed 30 October. Pages 1–3 record attendance, the Guangzhou topic decision and assigned actions. \\
+Team work plans 01 and 02 & Plan 01 sets roles and the first five-week schedule. Plan 02, filed as 7204A\_Team\_Project.pdf, records November stock-taking, individual work and planned checkpoints. \\
+Final presentation and script & Actual slide order used for results. Slide 10 covers contributions, slide 12 validation, slides 14–20 figures and slides 24–25 personal learning. The 18 November script supplies spoken context. \\
+Pinned course workbook & The public archive in the reporter’s course repository provides the earlier, 22,127-row snapshot. See the reference on the following page. \\
+\bottomrule\end{tabular}}\par\medskip
+\subhead{Image and data provenance}
+Figures 2 and 9 reproduce the original Sankey and district map. Figure 1 uses both workbook versions, Figure 3 uses the reported validation scores, and Figure 4 measures field coverage in the public archive. The role–stance margins in Figure 2 and the category shares in Figures 6–8 can be recovered from the final workbook. Figures 5 and 10 excerpt the full district tables in Appendices C and D.
+
+The project supplies the final annotated workbook \textit{The final dataset ( annotated version ).xlsx} (folder 2 of the archive, SHA-256 \texttt{0a4715f1\ldots}) and the processing scripts described in the verification manual. All code, data and figures are published at \url{\repourl}. The workbook preserves final assignments. The scripts document how the team grouped, screened and labelled texts.
+
+\evidence{Project records supplied by CISC7204 Class A, Team 02. Archive and published literature are listed on the following page.}
+\clearpage
+\kicker{Project Appendices – Technical Material and Sources}\subsection{I. Data, methods and references}\label{refs}
+\subhead{Public data}
+Xie, Z. Q. (2026). \textit{RedNote e-bike Guangzhou dataset} [Excel workbook, Sheet1]. CISC7204 course repository, revision \texttt{2cd4a658}. \href{https://github.com/KarryTsuen/CISC7204-MC636838-2026GitHub/blob/2cd4a6586b847168858570bedb545c986b68af71/rednote-ebike-guangzhou-dataset.xlsx}{Pinned workbook and download.}\par
+\subhead{Urban transport and interpretation}
+[1] Guangzhou Municipal Planning and Natural Resources Bureau. (2025). \textit{Release of the 2024 Guangzhou transport development annual report} [in Chinese]. \href{https://ghzyj.gz.gov.cn/xwzx/tzgg/content/post_10233238.html}{Municipal release and report.}\par
+[2] Zhou, N., Zeng, H., Xie, R., Yang, T., Kong, J., Song, Z., Zhang, F., Liao, X., Chen, X., Miao, Q., Lan, F., Zhao, W., Han, R., \& Li, D. (2024). Analysis of road traffic accidents and casualties associated with electric bikes and bicycles in Guangzhou, China: A retrospective descriptive analysis. \textit{Heliyon, 10}, e29961. \href{https://doi.org/10.1016/j.heliyon.2024.e29961}{doi:10.1016/j.heliyon.2024.e29961.}\par
+[3] Hu, Q., \& Lu, Q. (2026, April 7). \textit{Managing the challenges of China’s e-bike boom}. Institute for Transportation and Development Policy. \href{https://itdp.org/2026/04/07/managing-chinas-e-bike-boom-stmagazine-37/}{Authors’ field account.}\par
+[6] Li, J., \& Ouyang, J. (2025). E-bike riding space governance in Guangzhou [English translation]. \textit{Urban Transport of China, 23}(3), 39--44. \href{https://www.chinautc.com/upload/accessorychinautc/20259/2025921045449129480.pdf}{Journal article.}\par
+\subhead{Visual design, sampling and agreement}
+[4] Cairo, A. (2016). \textit{The truthful art: Data, charts, and maps for communication}. New Riders. Chapter 2 discusses the qualities of effective visualizations. \href{https://www.pearson.com/en-gb/subject-catalog/p/Cairo-Truthful-Art-The-Data-Charts-and-Maps-for-Communication/P200000008947/9780321934079}{Publisher’s record.}\par
+[5] Cairo, A. (2019). \textit{How charts lie: Getting smarter about visual information}. W. W. Norton. \href{https://wwnorton.co.uk/books/9781324001560-how-charts-lie}{Publisher’s record.}\par
+[7] Cohen, J. (1960). A coefficient of agreement for nominal scales. \textit{Educational and Psychological Measurement, 20}(1), 37--46. \href{https://doi.org/10.1177/001316446002000104}{doi:10.1177/001316446002000104.}\par
+[8] Tufekci, Z. (2014). Big questions for social media big data: Representativeness, validity and other methodological pitfalls. \textit{Proceedings of the International AAAI Conference on Web and Social Media, 8}(1). \href{https://doi.org/10.1609/icwsm.v8i1.14517}{doi:10.1609/icwsm.v8i1.14517.}\par
+\evidence{The Cairo reviews on pp.~\pageref{story1}--\pageref{eventheat} apply the five course prompts to the visible evidence in each figure.}
+\end{document}
