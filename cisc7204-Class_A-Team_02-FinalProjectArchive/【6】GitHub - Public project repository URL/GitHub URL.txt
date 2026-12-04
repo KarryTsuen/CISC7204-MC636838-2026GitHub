@@ -1,0 +1,3 @@
+This is the GitHub URL to the public repository containing all necessary components of our team's project work:
+
+https://github.com/KarryTsuen/CISC7204-MC636838-2026GitHub/tree/main/cisc7204-Class_A-Team_02-FinalProjectArchive
